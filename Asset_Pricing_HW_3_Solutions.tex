@@ -1,0 +1,1111 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{booktabs} 
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{amssymb}
+
+\title{Asset Pricing HW 3}
+\author{Yueer Chen}
+\date{November 2026}
+
+\providecommand{\xr}{xr}
+\providecommand{\xR}{xR}
+\providecommand{\vw}{vw}
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\Vol}{\operatorname{Vol}}
+\providecommand{\SR}{\operatorname{SR}}
+
+\begin{document}
+
+\maketitle
+
+\section{Q1}
+
+
+
+\subsection{Q1(a)}
+
+The investor solves
+\begin{align*}
+\max_{\bm{\varpi}_t}\quad
+&\E_t[R_{\gamma,t+1}]-\frac{\gamma_t}{2}\Var_t(R_{\gamma,t+1})\\
+=\quad
+&\E_t\!\left[R_{o,t+1}+\bm{\varpi}_t'\xR_{t+1}\right]
+-\frac{\gamma_t}{2}\Var_t\!\left(R_{o,t+1}+\bm{\varpi}_t'\xR_{t+1}\right)\\
+=\quad
+&\E_t[R_{o,t+1}]+\bm{\varpi}_t'\E_t[\xR_{t+1}]\\
+&\quad-\frac{\gamma_t}{2}\left[
+\Var_t(R_{o,t+1})+\bm{\varpi}_t'\Sigma_{\xR,t}\bm{\varpi}_t
++2\bm{\varpi}_t'\Cov_t(R_{o,t+1},\xR_{t+1})
+\right].
+\end{align*}
+The first-order condition with respect to $\bm{\varpi}_t$ is
+\[
+\E_t[\xR_{t+1}]
+-\frac{\gamma_t}{2}\left[
+2\Sigma_{\xR,t}\bm{\varpi}_t
++2\Cov_t(R_{o,t+1},\xR_{t+1})
+\right]=0.
+\]
+Therefore,
+\begin{equation}
+\bm{\varpi}_{\gamma,t}
+=\frac{1}{\gamma_t}\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+-\Sigma_{\xR,t}^{-1}\Cov_t(R_{o,t+1},\xR_{t+1}).
+\tag{1.2}
+\end{equation}
+If $R_{o,t+1}=R_{f,t}$, then
+\[
+\Cov_t(R_{o,t+1},\xR_{t+1})
+=\Cov_t(R_{f,t},\xR_{t+1})=0,
+\]
+so
+\begin{equation}
+\bm{\varpi}_{\gamma,t}
+=\frac{1}{\gamma_t}\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}].
+\tag{1.3}
+\end{equation}
+
+\subsection{Q1(b)}
+
+Assume that the mean--variance investor is the representative investor. By market clearing, $\bm{\varpi}_{\gamma,t}=\bm{\varpi}_{m,t}$. Rewriting the first-order condition from part (a),
+\begin{equation}
+\E_t[\xR_{t+1}]
+=\gamma_t\left[
+\Sigma_{\xR,t}\bm{\varpi}_{m,t}
++\Cov_t(R_{o,t+1},\xR_{t+1})
+\right].
+\tag{1}
+\end{equation}
+Since
+\begin{align*}
+\Cov_t(R_{w,t+1},\xR_{t+1})
+&=\Cov_t(R_{o,t+1}+\bm{\varpi}_{m,t}'\xR_{t+1},\xR_{t+1})\\
+&=\Cov_t(R_{o,t+1},\xR_{t+1})
++\Sigma_{\xR,t}\bm{\varpi}_{m,t},
+\end{align*}
+substitution into (1) gives, for any asset $j$,
+\begin{equation}
+\E_t[\xR_{j,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},\xR_{j,t+1}).
+\tag{1.4}
+\end{equation}
+
+Taking the market-weighted sum of Equation (1.4), using $\xR_{w,t+1}=\bm{\varpi}_{m,t}'\xR_{t+1}$, gives
+\[
+\E_t[\xR_{w,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},\xR_{w,t+1}).
+\]
+Equation (1.5) additionally requires that the baseline asset be a zero-beta portfolio, so that $\Cov_t(R_{o,t+1},R_{w,t+1})=0$. It follows that
+\[
+\E_t[\xR_{w,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},R_{w,t+1}-R_{o,t+1})
+=\gamma_t\Var_t(R_{w,t+1}).
+\]
+Hence,
+\[
+\gamma_t=\frac{\E_t[\xR_{w,t+1}]}{\Var_t(R_{w,t+1})}.
+\]
+Substituting this expression back into Equation (1.4) yields
+\begin{equation}
+\E_t[\xR_{j,t+1}]
+=\underbrace{\frac{\Cov_t(R_{w,t+1},\xR_{j,t+1})}
+{\Var_t(R_{w,t+1})}}_{\beta_{j,t}}
+\E_t[\xR_{w,t+1}].
+\tag{1.5}
+\end{equation}
+
+\subsection{Q1(c)}
+
+The maximum Sharpe ratio portfolio solves
+\[
+\bm{\varpi}_{\max,t}
+=\arg\max_{\bm{\varpi}_t}
+\frac{\bm{\varpi}_t'\E_t[\xR_{t+1}]}
+{\sqrt{\bm{\varpi}_t'\Sigma_{\xR,t}\bm{\varpi}_t}}.
+\]
+Let $\bm{\mu}_t=\E_t[\xR_{t+1}]$ and $\Sigma_t=\Sigma_{\xR,t}$. The first-order condition, after multiplying by $(\bm{\varpi}_t'\Sigma_t\bm{\varpi}_t)^{3/2}$, is
+\[
+\bm{\mu}_t(\bm{\varpi}_t'\Sigma_t\bm{\varpi}_t)
+=(\bm{\varpi}_t'\bm{\mu}_t)\Sigma_t\bm{\varpi}_t.
+\]
+The maximum is attained in the positive direction of $\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]$:
+\[
+\bm{\varpi}_{\max,t}=k\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}],
+\qquad k>0.
+\]
+Assuming a positive normalization denominator, imposing $\bm{1}'\bm{\varpi}_{\max,t}=1$ gives
+\[
+k\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]=1,
+\qquad
+k=\frac{1}{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\]
+and therefore
+\begin{equation}
+\bm{\varpi}_{\max,t}
+=\frac{\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}.
+\tag{1.7}
+\end{equation}
+The conditional mean and variance are
+\begin{align}
+\E_t[\xR_{\max,t+1}]
+&=\frac{\E_t[\xR_{t+1}]'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\tag{1.8a}\\
+\Var_t(\xR_{\max,t+1})
+&=\frac{\E_t[\xR_{t+1}]'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\left(\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]\right)^2}.
+\tag{1.8b}
+\end{align}
+When the baseline asset is risk-free, comparing Equations (1.3) and (1.7), the risk aversion that makes the mean--variance investor hold the maximum Sharpe ratio portfolio satisfies
+\[
+\frac{1}{\gamma_{\max,t}}
+=\frac{1}{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\]
+so
+\begin{equation}
+\gamma_{\max,t}
+=\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\frac{\E_t[\xR_{\max,t+1}]}
+{\Var_t(\xR_{\max,t+1})}.
+\tag{1.9}
+\end{equation}
+
+\subsection{Q1(d)}
+
+Using Equations (1.10) and (1.11),
+\[
+\xR_{j,t+1}^{H}
+=\xR_{j,t+1}-\beta_{j,t}\xR_{m,t+1}
+=\alpha_{j,t}+\epsilon_{j,t+1}.
+\]
+Thus,
+\[
+\E_t[\xR_{j,t+1}^{H}]=\alpha_{j,t},
+\qquad
+\Var_t(\xR_{j,t+1}^{H})=\sigma_{\epsilon,j,t}^{2},
+\qquad
+\Cov_t(\xR_{m,t+1},\xR_{j,t+1}^{H})=0.
+\]
+For $j\neq k$, $\Cov_t(\xR_{j,t+1}^H,\xR_{k,t+1}^H)=\Cov_t(\epsilon_{j,t+1},\epsilon_{k,t+1})=0$. The expected-return vector and covariance matrix are therefore
+\[
+\E_t[\xR_{t+1}]
+=\begin{pmatrix}
+\mu_{m,t}\\
+\alpha_{1,t}\\
+\alpha_{2,t}\\
+\vdots\\
+\alpha_{J,t}
+\end{pmatrix},
+\qquad
+\Sigma_{\xR,t}
+=\operatorname{diag}\!\left(
+\sigma_{m,t}^{2},
+\sigma_{\epsilon,1,t}^{2},\ldots,
+\sigma_{\epsilon,J,t}^{2}
+\right).
+\]
+Hence,
+\[
+\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\begin{pmatrix}
+\mu_{m,t}/\sigma_{m,t}^{2}\\
+\alpha_{1,t}/\sigma_{\epsilon,1,t}^{2}\\
+\vdots\\
+\alpha_{J,t}/\sigma_{\epsilon,J,t}^{2}
+\end{pmatrix},
+\]
+with normalization denominator
+\[
+\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\frac{\mu_{m,t}}{\sigma_{m,t}^{2}}
++\sum_{k=1}^{J}\frac{\alpha_{k,t}}{\sigma_{\epsilon,k,t}^{2}}.
+\]
+Assuming a positive normalization denominator, Equation (1.7) therefore gives
+\begin{equation}
+\omega_{m,t}
+=\frac{\mu_{m,t}/\sigma_{m,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\sum_{k=1}^{J}\alpha_{k,t}/\sigma_{\epsilon,k,t}^{2}},
+\qquad
+\omega_{j,t}
+=\frac{\alpha_{j,t}/\sigma_{\epsilon,j,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\sum_{k=1}^{J}\alpha_{k,t}/\sigma_{\epsilon,k,t}^{2}}.
+\tag{1.13}
+\end{equation}
+Thus,
+\begin{equation}
+R_{\max,t+1}
+=\omega_{m,t}R_{m,t+1}
++\sum_{j=1}^{J}\omega_{j,t}R_{j,t+1}^{H}.
+\tag{1.12}
+\end{equation}
+
+Now form a single market-hedging portfolio $\xR_{t+1}^{H}=\sum_{j=1}^{J}\omega_{j,t}^H\xR_{j,t+1}^H$ with
+\[
+\E_t[\xR_{t+1}^{H}]=\alpha_{H,t},
+\qquad
+\Var_t(\xR_{t+1}^{H})=\sigma_{\epsilon,H,t}^{2},
+\qquad
+\Cov_t(\xR_{m,t+1},\xR_{t+1}^{H})=0.
+\]
+Assuming $\alpha_{H,t}>0$, applying Equation (1.13) to these two portfolios gives
+\[
+\pi_{H,t}
+=\frac{\alpha_{H,t}/\sigma_{\epsilon,H,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\alpha_{H,t}/\sigma_{\epsilon,H,t}^{2}}.
+\]
+The maximum Sharpe ratio portfolio is
+\begin{equation}
+\xR_{\max,t+1}
+=(1-\pi_{H,t})\xR_{m,t+1}
++\pi_{H,t}\xR_{t+1}^{H}.
+\tag{1.15}
+\end{equation}
+Let
+\[
+A_t=\frac{\mu_{m,t}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}^{2}}.
+\]
+Then
+\begin{align*}
+\E_t[\xR_{\max,t+1}]
+&=\frac{1}{A_t}\left(
+\frac{\mu_{m,t}^{2}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}
+\right),\\
+\Var_t(\xR_{\max,t+1})
+&=\frac{1}{A_t^{2}}\left(
+\frac{\mu_{m,t}^{2}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}
+\right).
+\end{align*}
+Taking the squared mean divided by the variance gives
+\[
+\SR_t(\xR_{\max,t+1})^{2}
+=\SR_t(\xR_{m,t+1})^{2}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}.
+\]
+Since $\alpha_{H,t}>0$, rearranging gives
+\begin{equation}
+\frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}}
+=\sqrt{
+\SR_t(\xR_{\max,t+1})^{2}
+-\SR_t(\xR_{m,t+1})^{2}}.
+\tag{1.14}
+\end{equation}
+
+Thus, a market-hedging portfolio with positive alpha increases the maximum attainable Sharpe ratio. Since the market Sharpe ratio is fixed, Equation (1.14) implies that jointly optimizing the hedging portfolio and its allocation is equivalent to first maximizing $\alpha_{H,t}/\sigma_{\epsilon,H,t}$ and then choosing $\pi_{H,t}$. The market portfolio alone is therefore not the maximum Sharpe ratio portfolio, and a linear market-only SDF cannot price all available excess returns.
+
+From SDF theory, the maximum Sharpe ratio portfolio of the full investment opportunity set can be used to construct a linear pricing SDF,
+\[
+M_{t+1}=a_t-b_t\xR_{\max,t+1}.
+\]
+Substituting Equation (1.15), with the hedging portfolio chosen optimally, gives
+\[
+\begin{aligned}
+M_{t+1}&=a_t-b_t(1-\pi_{H,t})\xR_{m,t+1}-b_t\pi_{H,t}\xR_{t+1}^{H}\\
+&=a_t-b_{m,t}\xR_{m,t+1}-b_{H,t}\xR_{t+1}^{H}.
+\end{aligned}
+\]
+Reduced-form factor models are therefore motivated by the search for additional traded factors that improve the maximum attainable Sharpe ratio and help approximate the pricing SDF of the full investment opportunity set.
+
+
+
+\subsection{Q1(e)}
+
+Using the monthly excess returns of the 25 portfolios sorted on size and book-to-market, calculate the sample covariance matrix
+
+\[
+\hat\Sigma=\widehat{\operatorname{Var}}(xR_t).
+\]
+
+Let \(v_1,v_2,v_3\) be the eigenvectors corresponding to the three largest eigenvalues of \(\hat\Sigma\). The first three principal component returns are constructed as
+
+\[
+PC_{k,t}=v_k'xR_t,
+\qquad k=1,2,3.
+\]
+
+Each principal component is normalized to have the same volatility as the market factor:
+
+\[
+PC_{k,t}^{norm}=PC_{k,t}\frac{\hat\sigma_{Mkt}}{\hat\sigma_{PC_k}}.
+\]
+
+Using \(T=1203\) monthly observations from July 1926 to September 2026, each normalized principal component is first regressed on the market factor:
+
+\[
+PC_{k,t}^{norm}=\alpha_k+\beta_{m,k}(Mkt-RF)_t+\epsilon_{k,t}.
+\]
+
+\input{q1e_market_regressions.tex}
+
+The regressions are then repeated using the three Fama--French factors:
+
+\[
+\begin{aligned}
+PC_{k,t}^{norm}
+={}&\alpha_k+\beta_{m,k}(Mkt-RF)_t\\
+&+\beta_{h,k}HML_t+\beta_{s,k}SMB_t+\epsilon_{k,t}.
+\end{aligned}
+\]
+
+\input{q1e_ff3_regressions.tex}
+
+The standard errors are calculated using the Newey--West (1987, 1994) HAC estimator with a Bartlett kernel and data-driven bandwidths.
+
+The market factor explains approximately 86\% of the variation in PC1, but very little of the variation in PC2 and PC3. After including HML and SMB, the adjusted \(R^2\) increases substantially for all three principal components. In particular, PC2 has a large loading on SMB, while PC3 has a large loading on HML.
+
+These results suggest that the market factor alone does not capture all the common variation in stock returns. HML and SMB capture additional sources of common variation, providing an empirical motivation for the Fama--French three-factor model.
+
+However, explaining common variation in returns does not necessarily imply explaining expected returns. Although the three-factor model produces higher adjusted \(R^2\) values, all three alphas remain statistically significant at the 5\% level.
+
+Moreover, principal component analysis identifies directions of high return variance rather than directions that necessarily improve the maximum Sharpe ratio. Therefore, unlike the motivation in Q1(d), this exercise does not establish that the additional factors improve the pricing ability of the SDF.
+
+Finally, reduced-form factor models do not necessarily provide an economic explanation for why investors require compensation for exposure to these factors.
+
+
+\section{Q2}
+
+
+
+\subsection{Q2(a)}
+
+Conjecture that
+\[
+\frac{\partial V_t}{\partial W_t}=\frac{V_t}{W_t}.
+\]
+The first-order condition with respect to consumption is
+\begin{align*}
+\frac{\partial\log(V_t)}{\partial C_t}
+&=(1-\delta)\frac{1}{C_t}
++\frac{\delta}{1-\gamma}
+\frac{1}{\E_t[V_{t+1}^{1-\gamma}]}
+\frac{\partial\E_t[V_{t+1}^{1-\gamma}]}{\partial C_t}\\
+&=(1-\delta)\frac{1}{C_t}
++\frac{\delta}{1-\gamma}
+\frac{1}{\E_t[V_{t+1}^{1-\gamma}]}
+(1-\gamma)\E_t\!\left[
+V_{t+1}^{-\gamma}\frac{\partial V_{t+1}}{\partial C_t}
+\right]=0.
+\end{align*}
+Using the conjecture,
+\begin{align*}
+\frac{\partial V_{t+1}}{\partial C_t}
+&=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+\frac{\partial W_{t+1}}{\partial C_t}\\
+&=\frac{V_{t+1}}{W_{t+1}}(-R_{w,t+1})
+=-\frac{V_{t+1}}{W_t-C_t}.
+\end{align*}
+Substitution into the first-order condition gives
+\[
+\frac{1-\delta}{C_t}-\frac{\delta}{W_t-C_t}=0,
+\]
+so
+\begin{equation}
+C_t=(1-\delta)W_t.
+\tag{2.2}
+\end{equation}
+
+The first-order condition with respect to the portfolio weights is
+\[
+\frac{\partial\log(V_t)}{\partial\bm{\varpi}_t}
+=\delta\frac{
+\E_t\!\left[V_{t+1}^{-\gamma}
+\frac{\partial V_{t+1}}{\partial\bm{\varpi}_t}\right]}
+{\E_t[V_{t+1}^{1-\gamma}]}=0.
+\]
+Since $\bm{xR}_{t+1}=\bm{R}_{t+1}-R_{o,t+1}\bm{1}$ is the vector of gross-return differences,
+\begin{align*}
+\frac{\partial V_{t+1}}{\partial\bm{\varpi}_t}
+&=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+\frac{\partial W_{t+1}}{\partial R_{w,t+1}}
+\frac{\partial R_{w,t+1}}{\partial\bm{\varpi}_t}\\
+&=\frac{V_{t+1}}{W_{t+1}}(W_t-C_t)\bm{xR}_{t+1}
+=\frac{V_{t+1}}{R_{w,t+1}}\bm{xR}_{t+1}.
+\end{align*}
+Therefore,
+\[
+\E_t\!\left[
+\frac{V_{t+1}^{1-\gamma}}{R_{w,t+1}}\bm{xR}_{t+1}
+\right]=0.
+\]
+Let
+\[
+M_{t+1}=A_t\frac{V_{t+1}^{1-\gamma}}{R_{w,t+1}}
+=e^{m_{t+1}},
+\qquad A_t>0.
+\]
+Then
+\begin{equation}
+\E_t[e^{m_{t+1}}\bm{xR}_{t+1}]=0.
+\tag{2.3}
+\end{equation}
+Taking logs,
+\[
+m_{t+1}=\log(A_t)-r_{w,t+1}-(\gamma-1)v_{t+1},
+\]
+where $v_{t+1}=\log(V_{t+1})$. Since
+\[
+\vw_{t+1}=\log\!\left(\frac{V_{t+1}}{W_{t+1}}\right)
+=v_{t+1}-w_{t+1},
+\]
+we have $v_{t+1}=\vw_{t+1}+w_{t+1}$ and
+\[
+w_{t+1}=r_{w,t+1}+\log(W_t-C_t).
+\]
+Thus,
+\begin{equation}
+m_{t+1}
+=a_t-\gamma r_{w,t+1}-(\gamma-1)\vw_{t+1},
+\tag{2.4}
+\end{equation}
+where
+\[
+a_t=\log(A_t)+(1-\gamma)\log(W_t-C_t).
+\]
+
+Equation (2.3) also implies, for asset $j$,
+\[
+\E_t\!\left[e^{m_{t+1}}(e^{r_{j,t+1}}-e^{r_{o,t+1}})\right]=0,
+\]
+so
+\[
+\E_t[e^{m_{t+1}+r_{j,t+1}}]
+=\E_t[e^{m_{t+1}+r_{o,t+1}}].
+\]
+Under conditional joint normality,
+\begin{equation}
+\E_t[m_{t+1}+r_{j,t+1}]
++\frac{1}{2}\Var_t(m_{t+1}+r_{j,t+1})
+=\E_t[m_{t+1}+r_{o,t+1}]
++\frac{1}{2}\Var_t(m_{t+1}+r_{o,t+1}).
+\tag{1}
+\end{equation}
+Using Equation (2.4) in (1) and defining $\xr_{j,t+1}=r_{j,t+1}-r_{o,t+1}$ gives
+\begin{equation}
+\E_t[\xr_{j,t+1}]
++\frac{1}{2}\left[
+\Var_t(r_{j,t+1})-\Var_t(r_{o,t+1})
+\right]
+=\gamma\Cov_t(r_{w,t+1},\xr_{j,t+1})
++(\gamma-1)\Cov_t(\vw_{t+1},\xr_{j,t+1}).
+\tag{2.5}
+\end{equation}
+
+\subsection{Q2(b)}
+
+Using the log-return approximation in Equation (2.6),
+\begin{align*}
+\Cov_t(r_{w,t+1},\xr_{j,t+1})
+&\approx \Cov_t\!\left(
+r_{o,t+1}+\bm{\varpi}_{w,t}'\xr_{t+1}
++\frac{1}{2}\bm{\varpi}_{w,t}'\operatorname{diag}(\Sigma_{\xr,t})
+-\frac{1}{2}\bm{\varpi}_{w,t}'\Sigma_{\xr,t}\bm{\varpi}_{w,t},
+\xr_{j,t+1}
+\right)\\
+&=\Cov_t(r_{o,t+1},\xr_{j,t+1})
++\Cov_t(\bm{\varpi}_{w,t}'\xr_{t+1},\xr_{j,t+1}),
+\end{align*}
+because the remaining terms are known at time $t$. Stacking across assets,
+\[
+\Cov_t(r_{w,t+1},\xr_{t+1})
+\approx \Cov_t(r_{o,t+1},\xr_{t+1})
++\Sigma_{\xr,t}\bm{\varpi}_{w,t}.
+\]
+Also,
+\[
+\Var_t(r_{j,t+1})
+=\Var_t(r_{o,t+1})+\Var_t(\xr_{j,t+1})
++2\Cov_t(r_{o,t+1},\xr_{j,t+1}).
+\]
+Stacking and rearranging Equation (2.5),
+\begin{align*}
+\E_t[\xr_{t+1}]
++\frac{1}{2}\operatorname{diag}(\Sigma_{\xr,t})
++\Cov_t(r_{o,t+1},\xr_{t+1})
+&\approx \gamma\left[
+\Cov_t(r_{o,t+1},\xr_{t+1})
++\Sigma_{\xr,t}\bm{\varpi}_{w,t}
+\right]\\
+&\quad +(\gamma-1)\Cov_t(\vw_{t+1},\xr_{t+1}).
+\end{align*}
+Therefore,
+\begin{align}
+\bm{\varpi}_{w,t}
+&\approx \frac{1}{\gamma}\Sigma_{\xr,t}^{-1}
+\left[
+\E_t[\xr_{t+1}]
++\frac{1}{2}\operatorname{diag}(\Sigma_{\xr,t})
++(1-\gamma)\Cov_t(r_{o,t+1},\xr_{t+1})
+\right]\notag\\
+&\quad+\frac{1-\gamma}{\gamma}
+\Sigma_{\xr,t}^{-1}\Cov_t(\vw_{t+1},\xr_{t+1}).
+\tag{2.7}
+\end{align}
+
+The first term is the optimal portfolio allocation of a myopic investor. It depends only on the current conditional distribution of asset returns. The second term accounts for the covariance between asset returns and changes in the value of future investment opportunities, $\vw_{t+1}$. When $\gamma>1$, investors seek to hedge against deteriorating investment opportunities by taking positions in assets that tend to perform well in such states. The individual hedging weights depend on the covariance vector adjusted by $\Sigma_{\xr,t}^{-1}$, rather than on each asset's covariance alone.
+
+\subsection{Q2(c)}
+
+Equation (2.5) is an individual optimality condition derived from a single investor's utility maximization problem. In that equation, $R_{w,t+1}$ is the return on the individual's optimal wealth portfolio.
+
+For Equation (2.8), we assume a representative agent and impose market clearing, $\bm{\varpi}_{w,t}=\bm{\varpi}_{m,t}$. Consequently, $R_{w,t+1}$ is the return on the aggregate market portfolio, and Equation (2.8) is an equilibrium asset-pricing equation: the ICAPM.
+
+\subsection{Q2(d)}
+
+Using Equation (2.9),
+\[
+m_{t+1}=\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-\gamma r_{w,t+1}-(\gamma-1)\vw_{t+1}.
+\]
+The condition $\E_t[e^{m_{t+1}}R_{w,t+1}]=1$ implies
+\[
+\E_t[e^{m_{t+1}+r_{w,t+1}}]=1.
+\]
+Since
+\[
+m_{t+1}+r_{w,t+1}
+=\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-(\gamma-1)(r_{w,t+1}+\vw_{t+1}),
+\]
+conditional joint normality gives
+\begin{equation}
+\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-(\gamma-1)\E_t[r_{w,t+1}+\vw_{t+1}]
++\frac{1}{2}(\gamma-1)^2
+\Var_t(r_{w,t+1}+\vw_{t+1})=0.
+\tag{2}
+\end{equation}
+Since
+\[
+v_{t+1}=\vw_{t+1}+r_{w,t+1}+\log(W_t-C_t),
+\]
+we have
+\[
+\Var_t(v_{t+1})=\Var_t(\vw_{t+1}+r_{w,t+1}).
+\]
+Substituting into (2), for $\gamma\neq1$,
+\begin{equation}
+\vw_t
+=\delta_0+\delta\E_t[r_{w,t+1}]
++\delta\E_t[\vw_{t+1}]
+-\frac{1}{2}\delta(\gamma-1)\Var_t(v_{t+1}).
+\tag{2.10}
+\end{equation}
+Iterating forward gives
+\[
+\vw_t
+=\frac{\delta_0}{1-\delta}
++\E_t\!\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]
+-\frac{\gamma-1}{2}
+\E_t\!\left[\sum_{h=1}^{\infty}\delta^h
+\Var_{t+h-1}(v_{t+h})\right],
+\]
+where the terminal term vanishes under the condition $\lim_{H\to\infty}\delta^H\E_t[\vw_{t+H}]=0$. Define $\widetilde{\vw}_t=\vw_t-\E_{t-1}[\vw_t]$. Then
+\begin{align}
+\widetilde{\vw}_t
+&=(\E_t-\E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]
+-\frac{\gamma-1}{2}(\E_t-\E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h
+\Var_{t+h-1}(v_{t+h})\right]\notag\\
+&\equiv N_{E,t}-\frac{\gamma-1}{2}N_{V,t}.
+\tag{2.11}
+\end{align}
+Since $\E_t[\vw_{t+1}]$ is known at time $t$,
+\[
+\Cov_t(\vw_{t+1},\xr_{j,t+1})=\Cov_t(\widetilde{\vw}_{t+1},\xr_{j,t+1}).
+\]
+Substituting Equation (2.11) into Equation (2.8) gives
+\begin{align*}
+\E_t[\xr_{j,t+1}]
++\frac{1}{2}\left[
+\Var_t(r_{j,t+1})-\Var_t(r_{o,t+1})
+\right]
+&=\gamma\Cov_t(r_{w,t+1},\xr_{j,t+1})\\
+&\quad+(\gamma-1)\Cov_t(N_{E,t+1},\xr_{j,t+1})\\
+&\quad-\frac{(\gamma-1)^2}{2}
+\Cov_t(N_{V,t+1},\xr_{j,t+1}).
+\end{align*}
+Thus, an asset's risk premium depends not only on its covariance with the next-period market return, but also on whether it hedges changes in future investment opportunities. These investment-opportunity risks can be decomposed into reinvestment risk and volatility risk.
+
+\subsection{Q2(e)}
+
+Using the three ICAPM factors, consider the linear SDF
+
+\[
+M_t=a-b_mr_{m,t}-b_Er_{E,t}-b_Vr_{V,t}.
+\]
+
+With the normalization \(E[M_t]=1\), the coefficients are estimated by GMM using the moment conditions
+
+\[
+E[M_tr_{m,t}]=E[M_tr_{E,t}]=E[M_tr_{V,t}]=0.
+\]
+
+Let \(r_t=(r_{m,t},r_{E,t},r_{V,t})'\), and define
+
+\[
+\hat\mu=\hat E[r_t],
+\qquad
+\hat\Sigma=\widehat{\operatorname{Var}}(r_t).
+\]
+
+The GMM estimator has the closed-form solution
+
+\[
+\hat b=\hat\Sigma^{-1}\hat\mu,
+\]
+
+with
+
+\[
+\hat a=1+\hat b'\hat\mu.
+\]
+
+Using \(T=1164\) monthly observations from January 1928 to December 2024, the volatility-scaled coefficients and the Newey--West t-statistics for the unscaled coefficients are reported below. The data-driven Newey--West procedure selects \(L=10\).
+
+\input{q2e_icapm_estimates.tex}
+
+From Q2(c) and Q2(d), the ICAPM implies that the log SDF depends on the market return, news about future expected returns, and news about future volatility:
+
+\[
+m_{t+1}=a_t-\gamma r_{w,t+1}-(\gamma-1)N_{E,t+1}+\frac{(\gamma-1)^2}{2}N_{V,t+1}.
+\]
+
+The linear SDF can therefore be motivated as an approximation to the theoretical SDF, using three tradable factors to capture these sources of risk.
+
+The estimated coefficients satisfy
+
+\[
+\hat b_m>0,
+\qquad
+\hat b_E>0,
+\qquad
+\hat b_V<0.
+\]
+
+All three coefficients are statistically significant at the 5\% level.
+
+The positive market coefficient is consistent with \(\gamma>0\). The positive reinvestment risk coefficient is consistent with \(\gamma>1\), while the negative volatility risk coefficient is consistent with the theoretical prediction that \(-(\gamma-1)^2/2<0\) for \(\gamma\neq1\).
+
+Overall, since the three factors are constructed to capture the corresponding theoretical risks, the estimated signs are consistent with the predictions of the ICAPM when \(\gamma>1\).
+
+
+\section{Q3}
+
+\subsection{Q3(a)}
+
+The investor's problem is
+\[
+V(W_t)=\max_{\{C_t,\boldsymbol{\varpi}_t\}}
+\left\{
+\frac{C_t^{1-\gamma}}{1-\gamma}
++\delta\mathbb{E}_t[V(W_{t+1})]
+\right\}.
+\]
+The first-order condition with respect to consumption is
+\begin{equation}
+C_t^{-\gamma}
++\delta\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}(-R_{w,t+1})
+\right]=0.
+\tag{1}
+\end{equation}
+The first-order condition with respect to the portfolio weights is
+\[
+\delta\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}
+(W_t-C_t)xR_{t+1}
+\right]=0,
+\]
+which implies
+\[
+\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}xR_{t+1}
+\right]=0.
+\]
+By the envelope theorem,
+\[
+\frac{\partial V(W_t)}{\partial W_t}
+=\delta\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right].
+\]
+Combining this result with (1),
+\[
+C_t^{-\gamma}=\frac{\partial V(W_t)}{\partial W_t},
+\qquad
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}=C_{t+1}^{-\gamma}.
+\]
+Substituting back into the consumption first-order condition gives
+\begin{equation}
+1=\mathbb{E}_t\!\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}R_{w,t+1}
+\right].
+\tag{3.2}
+\end{equation}
+Likewise, the portfolio first-order condition becomes
+\begin{equation}
+0=\mathbb{E}_t\!\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}xR_{t+1}
+\right].
+\tag{3.3}
+\end{equation}
+Therefore, the stochastic discount factor is
+\begin{equation}
+M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}.
+\tag{3.4}
+\end{equation}
+
+Under a representative agent in an endowment economy, the investor's consumption demand equals aggregate consumption supply by market clearing, so $C_t$ equals the aggregate endowment. The wealth portfolio becomes the aggregate market portfolio. Consequently, Equations (3.2) and (3.3) become equilibrium asset-pricing conditions for the canonical CCAPM.
+
+\subsection{Q3(b)}
+
+The log SDF is
+\[
+m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1},
+\qquad
+\Delta c_{t+1}=\log\left(\frac{C_{t+1}}{C_t}\right).
+\]
+The risk-free pricing equation gives
+\[
+1=R_{f,t}\mathbb{E}_t[M_{t+1}],
+\qquad
+R_{f,t}=\frac{1}{\mathbb{E}_t[M_{t+1}]}.
+\]
+Under conditional normality,
+\begin{align}
+r_{f,t}
+&=-\log\mathbb{E}_t[e^{\log(\delta)-\gamma\Delta c_{t+1}}]\notag\\
+&=-\log(\delta)+\gamma\mathbb{E}_t[\Delta c_{t+1}]
+-\frac{1}{2}\gamma^2\operatorname{Var}_t(\Delta c_{t+1}).
+\tag{3.6}
+\end{align}
+Thus, greater patience raises saving demand and lowers the risk-free rate. Higher expected consumption growth raises the desire to consume today and therefore raises the risk-free rate. Greater consumption-growth uncertainty raises precautionary saving demand and lowers the risk-free rate.
+
+For equity,
+\[
+1=\mathbb{E}_t[e^{m_{t+1}}R_{e,t+1}]
+=\mathbb{E}_t[e^{m_{t+1}+r_{e,t+1}}].
+\]
+Conditional normality implies
+\begin{equation}
+0=\mathbb{E}_t[m_{t+1}+r_{e,t+1}]
++\frac{1}{2}\operatorname{Var}_t(m_{t+1}+r_{e,t+1}).
+\tag{2}
+\end{equation}
+For the risk-free asset,
+\begin{equation}
+0=\mathbb{E}_t[m_{t+1}]+r_{f,t}
++\frac{1}{2}\operatorname{Var}_t(m_{t+1}).
+\tag{3}
+\end{equation}
+Subtracting (3) from (2) gives
+\begin{align}
+\mathbb{E}_t[\mathrm{xr}_{e,t+1}]
++\frac{1}{2}\operatorname{Var}_t(\mathrm{xr}_{e,t+1})
+&=-\operatorname{Cov}_t(m_{t+1},r_{e,t+1})\notag\\
+&=\gamma\operatorname{Cov}_t(\Delta c_{t+1},\mathrm{xr}_{e,t+1}).
+\tag{3.7}
+\end{align}
+Under normality,
+\begin{align*}
+\mathbb{E}_t[\mathrm{xr}_{e,t+1}]+\frac{1}{2}\operatorname{Var}_t(\mathrm{xr}_{e,t+1})
+&=\log\mathbb{E}_t[e^{\mathrm{xr}_{e,t+1}}]\\
+&=\log\mathbb{E}_t\!\left[\frac{R_{e,t+1}}{R_{f,t}}\right]
+=\log\mathbb{E}_t[R_{e,t+1}]-\log(R_{f,t}).
+\end{align*}
+
+The covariance $\operatorname{Cov}_t(\Delta c_{t+1},\mathrm{xr}_{e,t+1})$ captures consumption risk, and $\gamma$ is its price. For positive covariance, greater risk aversion raises the equity premium. If it is positive, the asset pays more when marginal utility is low and cannot help the investor smooth consumption. The investor therefore requires a higher expected return to hold it.
+
+Empirically, the covariance between consumption growth and equity excess returns is too small to generate the observed equity premium unless $\gamma$ is implausibly large. This is the equity premium puzzle. A very large $\gamma$ can also make it difficult to match the observed risk-free rate in Equation (3.6).
+
+For the excess volatility puzzle, because $\gamma$ is constant, time variation in the equity premium must arise from time variation in $\operatorname{Cov}_t(\Delta c_{t+1},\mathrm{xr}_{e,t+1})$, which is relatively limited. Much of the variation in price--dividend ratios is driven by variation in expected future returns. Therefore, the CCAPM's insufficient time variation in the equity premium implies insufficient equity-price volatility.
+
+\subsection{Q3(c)}
+
+For $0<\ell<1$ and $\gamma>0$, we have $(1-\ell)^{-\gamma}>1$. With $\pi>0$,
+$DR_f>0$ and $DR_e>0$. Greater disaster risk raises precautionary saving demand and the demand for the risk-free asset, lowering the risk-free rate. Equity performs poorly in disaster states, when the SDF is high, so investors require greater compensation to hold equity. Incorporating rare disasters therefore helps generate a higher equity premium and a lower risk-free rate, allowing the model to use a less extreme value of risk aversion.
+
+\subsection{Q3(d)}
+
+Define
+\[
+A_t=\mathbb{E}_t[V_{t+1}^{1-\gamma}],
+\qquad
+B_t=(1-\delta)C_t^{1-1/\psi}
++\delta A_t^{\frac{1-1/\psi}{1-\gamma}},
+\]
+so that
+\[
+V_t=B_t^{\frac{1}{1-1/\psi}}.
+\]
+The first-order condition with respect to consumption implies
+\begin{equation}
+(1-\delta)C_t^{-1/\psi}
+=\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\mathbb{E}_t\!\left[
+V_{t+1}^{-\gamma}
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right].
+\tag{4}
+\end{equation}
+By the envelope theorem,
+\[
+\frac{\partial V_t}{\partial W_t}
+=\frac{1}{1-1/\psi}B_t^{\frac{1}{1-1/\psi}-1}
+\frac{\partial B_t}{\partial W_t}.
+\]
+Using $B_t=V_t^{1-1/\psi}$ and comparing the resulting expression with (4),
+\[
+\frac{\partial V_t}{\partial W_t}
+=V_t^{1/\psi}(1-\delta)C_t^{-1/\psi}
+=(1-\delta)\left(\frac{V_t}{C_t}\right)^{1/\psi}.
+\]
+Substitution into (4) yields
+\begin{equation}
+1=\mathbb{E}_t[M_{t+1}R_{w,t+1}],
+\tag{3.13}
+\end{equation}
+where
+\[
+M_{t+1}
+=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+V_{t+1}^{-(\gamma-1/\psi)}
+\left(\mathbb{E}_t[V_{t+1}^{1-\gamma}]\right)^{\frac{\gamma-1/\psi}{1-\gamma}}.
+\]
+Taking logs,
+\begin{align*}
+m_{t+1}
+&=\log(\delta)-\frac{1}{\psi}\Delta c_{t+1}
+-(\gamma-1/\psi)v_{t+1}
++\frac{\gamma-1/\psi}{1-\gamma}
+\log\mathbb{E}_t[V_{t+1}^{1-\gamma}]\\
+&=a_t^{(v)}-\frac{1}{\psi}\Delta c_{t+1}
+-(\gamma-1/\psi)v_{t+1}.
+\end{align*}
+Define $\mathrm{vc}_{t+1}=v_{t+1}-c_{t+1}$. Since
+\[
+v_{t+1}=\mathrm{vc}_{t+1}+c_{t+1},
+\qquad
+c_{t+1}=\Delta c_{t+1}+c_t,
+\]
+we obtain
+\begin{equation}
+m_{t+1}
+=a_t^{(\mathrm{vc})}-\gamma\Delta c_{t+1}
+-(\gamma-1/\psi)\mathrm{vc}_{t+1}.
+\tag{3.15}
+\end{equation}
+When $\gamma=1/\psi$, the SDF reduces to the canonical CCAPM with $a_t^{(\mathrm{vc})}=\log(\delta)$. The portfolio first-order condition similarly yields
+\begin{equation}
+0=\mathbb{E}_t[e^{m_{t+1}}xR_{t+1}].
+\tag{3.14}
+\end{equation}
+
+Substituting Equation (3.16) into Equation (3.15),
+\begin{align*}
+\mathrm{vc}_{t+1}
+&=\mathbb{E}_t[\mathrm{vc}_{t+1}]+\widetilde{\mathrm{vc}}_{t+1},\\
+m_{t+1}
+&=a_t^{(\mathrm{LRR})}-\gamma\Delta c_{t+1}
+-(\gamma-1/\psi)N_{\Delta c,t+1}
++\frac{1}{2}(\gamma-1/\psi)(\gamma-1)N_{V,t+1}.
+\end{align*}
+Under conditional joint normality, the corresponding risk-premium relation is
+\begin{align*}
+\mathbb{E}_t[\mathrm{xr}_{e,t+1}]
++\frac{1}{2}\operatorname{Var}_t(\mathrm{xr}_{e,t+1})
+&=\gamma\operatorname{Cov}_t(\Delta c_{t+1},\mathrm{xr}_{e,t+1})\\
+&\quad +(\gamma-1/\psi)\operatorname{Cov}_t(N_{\Delta c,t+1},\mathrm{xr}_{e,t+1})\\
+&\quad -\frac{1}{2}(\gamma-1/\psi)(\gamma-1)
+\operatorname{Cov}_t(N_{V,t+1},\mathrm{xr}_{e,t+1}).
+\end{align*}
+When $\gamma>1/\psi$ and $\gamma>1$, the price of expected consumption-growth news is positive and that of volatility news is negative. If equity performs poorly when expected future consumption growth declines or when uncertainty increases, both terms raise the equity premium relative to the canonical CCAPM, holding the contemporaneous consumption-risk term fixed.
+
+\subsection{Q3(e)}
+
+With external habit, $\partial H_{t+1}/\partial C_t=0$. The first-order condition with respect to consumption is
+\begin{equation}
+(C_t-H_t)^{-\gamma}
+=\delta\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}
+R_{w,t+1}
+\right].
+\tag{5}
+\end{equation}
+The portfolio first-order condition is
+\[
+0=\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}
+xR_{t+1}
+\right].
+\]
+By the envelope theorem,
+\[
+\frac{\partial V(W_t,H_t)}{\partial W_t}
+=\delta\mathbb{E}_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right]
+=(C_t-H_t)^{-\gamma}.
+\]
+Substitution into (5) gives
+\[
+1=\delta\mathbb{E}_t\!\left[
+\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
+R_{w,t+1}
+\right].
+\]
+Define
+\[
+M_{t+1}
+=\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma},
+\qquad
+S_t=\frac{C_t-H_t}{C_t}.
+\]
+Then $C_t-H_t=S_tC_t$ and
+\begin{equation}
+M_{t+1}
+=\delta\left(\frac{S_{t+1}C_{t+1}}{S_tC_t}\right)^{-\gamma}.
+\tag{3.20}
+\end{equation}
+We therefore have
+\begin{align}
+1&=\mathbb{E}_t[M_{t+1}R_{w,t+1}],
+\tag{3.18}\\
+0&=\mathbb{E}_t[M_{t+1}xR_{t+1}].
+\tag{3.19}
+\end{align}
+
+Taking logs,
+\[
+m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}-\gamma\Delta s_{t+1},
+\]
+where
+\[
+\Delta c_{t+1}=\log\left(\frac{C_{t+1}}{C_t}\right),
+\qquad
+\Delta s_{t+1}=\log\left(\frac{S_{t+1}}{S_t}\right)=s_{t+1}-s_t.
+\]
+Using
+\[
+s_{t+1}=(1-\phi)\bar{s}+\phi s_t
++\lambda(s_t)\widetilde{\Delta c}_{t+1}
+\]
+and
+\[
+\Delta c_{t+1}=g+\widetilde{\Delta c}_{t+1},
+\]
+we obtain
+\begin{align*}
+m_{t+1}
+&=\log(\delta)-\gamma(g+\widetilde{\Delta c}_{t+1})
+-\gamma(1-\phi)(\bar{s}-s_t)
+-\gamma\lambda(s_t)\widetilde{\Delta c}_{t+1}\\
+&=\underbrace{\log(\delta)-\gamma g
+-\gamma(1-\phi)(\bar{s}-s_t)}_{a_t^{(\mathrm{CC})}}
+-\underbrace{\gamma[1+\lambda(s_t)]}_{\gamma_t}
+\widetilde{\Delta c}_{t+1}.
+\end{align*}
+Thus,
+\begin{equation}
+m_{t+1}=a_t^{(\mathrm{CC})}
+-\gamma_t\widetilde{\Delta c}_{t+1}.
+\tag{3.22}
+\end{equation}
+
+The model therefore has a time-varying price of consumption risk, $\gamma_t$. During a recession, consumption approaches the habit level, lowering the surplus-to-consumption ratio and increasing $\lambda(s_t)$. Investors become more sensitive to consumption risk and require greater compensation. Hence, even if $\operatorname{Cov}_t(\Delta c_{t+1},\mathrm{xr}_{e,t+1})$ varies little over time, the habit model can generate substantial time variation in the equity premium through $\gamma_t$, helping account for the excess volatility puzzle.
+
+
+
+
+
+\section{Q4}
+
+\subsection{Q4(a)}
+
+Using the monthly calibration provided in Question 4, the price-dividend ratio function is solved through function iteration:
+
+\[
+PD^{(k+1)}(s)
+=
+E\left[f(s,\widetilde{\Delta c},\widetilde{\Delta d})
+\left(1+PD^{(k)}(s')\right)\right],
+\]
+
+where
+
+\[
+s'=(1-\phi)\bar s+\phi s+\lambda(s)\widetilde{\Delta c}.
+\]
+
+Starting from $PD^{(0)}(s)=0$, the expectation is evaluated using Gaussian quadrature, with linear interpolation between grid points and zero continuation value below the lower grid boundary. The iteration continues until the maximum absolute difference between successive iterations is below $10^{-8}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{q4a_pd_ratio.pdf}
+    \caption{Price-dividend ratio as a function of the surplus-to-consumption ratio.}
+    \label{fig:q4a}
+\end{figure}
+
+Figure \ref{fig:q4a} plots the price-dividend ratio against $S=e^s$, with the monthly P/D ratio divided by 12 for comparison with Campbell and Cochrane (1999).
+
+The price-dividend ratio increases with $S$ and is approximately 17.60 at the steady state $\bar S=0.057$. The resulting function is broadly consistent with Figure 3 in Campbell and Cochrane (1999).
+
+\subsection{Q4(b)}
+
+Given the price-dividend ratio function obtained in Q4(a), the expected log equity return is calculated using Gaussian quadrature:
+
+\[
+Er_e(s)=E\left[g+\widetilde{\Delta d}+\log(1+PD(s'))\right]-\log PD(s).
+\]
+
+The log risk-free rate is given by
+
+\[
+r_f=-\log\delta+\gamma g-\frac{\gamma}{2}(1-\phi).
+\]
+
+Both monthly log returns are annualized by multiplying by 12.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{q4b_expected_returns.pdf}
+    \caption{Expected log equity return and log risk-free rate.}
+    \label{fig:q4b}
+\end{figure}
+
+At $\bar S=0.057$, the annualized expected log equity return is 8.256\%, while the log risk-free rate is 1.588\%.
+
+The expected equity return decreases with $S$, while the risk-free rate remains constant, reflecting the countercyclical variation in risk premia generated by the model. The resulting functions are broadly consistent with Figure 4 in Campbell and Cochrane (1999).
+
+
+\subsection{Q4(c)}
+
+Starting from $s_0=\bar s$, the economy is simulated for 500,000 months using the joint distribution in Equation (4.5) and the price-dividend ratio function obtained in Q4(a).
+
+The monthly log equity return is calculated as
+
+\[
+r_{e,t}=g+\widetilde{\Delta d}_t+\log(1+PD(s_t))-\log PD(s_{t-1}).
+\]
+
+Monthly log excess returns are summed over non-overlapping 12-month periods, producing 41,666 annual observations.
+
+\input{q4c_simulation.tex}
+
+The model generates a substantial equity premium and high equity return volatility, with a mean-to-standard-deviation ratio of 0.328. The simulation results are broadly consistent with those reported for the dividend claim in Table 2 of Campbell and Cochrane (1999).
+
+These results suggest that habit formation, by generating time-varying risk aversion and discount rates, helps account for both the equity premium puzzle and the excess volatility puzzle.
+
+\end{document}
