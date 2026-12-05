@@ -346,7 +346,7 @@ Using \(T=1203\) monthly observations from July 1926 to September 2026, each nor
 PC_{k,t}^{norm}=\alpha_k+\beta_{m,k}(Mkt-RF)_t+\epsilon_{k,t}.
 \]
 
-\input{q1e_market_regressions.tex}
+\input{results/q1e_market_regressions.tex}
 
 The regressions are then repeated using the three Fama--French factors:
 
@@ -358,7 +358,7 @@ PC_{k,t}^{norm}
 \end{aligned}
 \]
 
-\input{q1e_ff3_regressions.tex}
+\input{results/q1e_ff3_regressions.tex}
 
 The standard errors are calculated using the Newey--West (1987, 1994) HAC estimator with a Bartlett kernel and data-driven bandwidths.
 
@@ -674,7 +674,7 @@ with
 
 Using \(T=1164\) monthly observations from January 1928 to December 2024, the volatility-scaled coefficients and the Newey--West t-statistics for the unscaled coefficients are reported below. The data-driven Newey--West procedure selects \(L=10\).
 
-\input{q2e_icapm_estimates.tex}
+\input{results/q2e_icapm_estimates.tex}
 
 From Q2(c) and Q2(d), the ICAPM implies that the log SDF depends on the market return, news about future expected returns, and news about future volatility:
 
@@ -1053,7 +1053,7 @@ Starting from $PD^{(0)}(s)=0$, the expectation is evaluated using Gaussian quadr
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{q4a_pd_ratio.pdf}
+    \includegraphics[width=0.8\textwidth]{results/q4a_pd_ratio.pdf}
     \caption{Price-dividend ratio as a function of the surplus-to-consumption ratio.}
     \label{fig:q4a}
 \end{figure}
@@ -1080,7 +1080,7 @@ Both monthly log returns are annualized by multiplying by 12.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{q4b_expected_returns.pdf}
+    \includegraphics[width=0.8\textwidth]{results/q4b_expected_returns.pdf}
     \caption{Expected log equity return and log risk-free rate.}
     \label{fig:q4b}
 \end{figure}
@@ -1102,7 +1102,7 @@ r_{e,t}=g+\widetilde{\Delta d}_t+\log(1+PD(s_t))-\log PD(s_{t-1}).
 
 Monthly log excess returns are summed over non-overlapping 12-month periods, producing 41,666 annual observations.
 
-\input{q4c_simulation.tex}
+\input{results/q4c_simulation.tex}
 
 The model generates a substantial equity premium and high equity return volatility, with a mean-to-standard-deviation ratio of 0.328. The simulation results are broadly consistent with those reported for the dividend claim in Table 2 of Campbell and Cochrane (1999).
 

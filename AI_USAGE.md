@@ -11,8 +11,9 @@ This document is a factual summary of AI use for BUSFIN 8200 Problem Set 3. It i
 | Q2(e) | 2 | Math and economic-reasoning review; empirical-design review; empirical coding; code debugging; output validation |
 | Q4(a) | 5 | Math review; empirical coding; code debugging; numerical-method specification and diagnosis; formatting or translation; output validation |
 | Q4(b)-Q4(c) | 1 | Empirical coding; code debugging; formatting or translation; numerical and output validation |
+| Homework 3 report assembly | 1 | Code debugging; formatting or translation; path and build validation |
 | Final AI-usage summary | 1 | Documentation and Git traceability |
-| **Total** | **11** | |
+| **Total** | **12** | |
 
 ## Q1(e)
 
@@ -134,6 +135,19 @@ This document is a factual summary of AI use for BUSFIN 8200 Problem Set 3. It i
 7. **Subsequent student work:** Before the next AI interaction, `Handwritten_Q1+2+3.pdf` was added to the repository.
 8. **Type of AI use:** Empirical coding; code debugging; formatting or translation; numerical and output validation.
 
+## Homework 3 report assembly
+
+### 2026-12-04T22:49:07-05:00 - Result paths and full-report compilation
+
+1. **Purpose:** Update the master Homework 3 TeX document so generated tables and figures are loaded from `results/`, then compile the corresponding PDF.
+2. **Work before AI:** At pre-interaction commit `00927c45a54c8d26de8f7d0a59bc314aa3f575a2`, `Asset_Pricing_HW_3_Solutions.tex` and an existing compiled PDF were present. The TeX file referenced six generated tables and figures by bare filenames even though those files were stored under `results/`.
+3. **AI assistance:** The assistant prepended `results/` to all six `\input` and `\includegraphics` paths, compiled the full report twice in a clean build directory, checked that cross-references resolved, rendered all 20 pages, and visually inspected every page for missing inserts, clipping, overlap, and legibility. It reported the remaining pre-existing overfull-line warnings but found no visible page-boundary clipping.
+4. **AI modifications:** Modified `Asset_Pricing_HW_3_Solutions.tex` and regenerated `Asset_Pricing_HW_3_Solutions.pdf`; updated `AI_USAGE.md`; appended the interaction record to `AI_INTERACTIONS.md`. No solution, specification, code, data, or generated result file under `results/` was changed.
+5. **Substantive decisions:** None. The path edits and compilation procedure were mechanical report-assembly choices and did not alter mathematical, economic, or empirical content.
+6. **State after AI:** The post-interaction state contains the corrected six result paths, a successfully compiled 20-page letter-size PDF with resolved cross-references, this updated summary, and the new append-only interaction record.
+7. **Subsequent student work:** Not shown in the available record because this is the latest recorded interaction at the time this summary was updated.
+8. **Type of AI use:** Code debugging; formatting or translation; path consistency, build validation, and visual output validation.
+
 ## Final AI-usage summary
 
 ### 2026-12-04T22:14:32-05:00 - Creation of `AI_USAGE.md`
@@ -144,5 +158,5 @@ This document is a factual summary of AI use for BUSFIN 8200 Problem Set 3. It i
 4. **AI modifications:** Created `AI_USAGE.md` and appended a new standalone entry for this interaction to `AI_INTERACTIONS.md`. No solution, specification, code, data, generated empirical result, or report file was changed.
 5. **Substantive decisions:** None. The assistant summarized the repository evidence without evaluating policy compliance or inferring unsupported student reasoning.
 6. **State after AI:** The post-interaction state contains this summary and the new append-only interaction record; all previously existing project files and prior interaction text remain unchanged.
-7. **Subsequent student work:** Not shown in the available record because this is the final recorded interaction at the time the summary was created.
+7. **Subsequent student work:** Before the next interaction, the student added `Asset_Pricing_HW_3_Solutions.tex` and an existing compiled `Asset_Pricing_HW_3_Solutions.pdf` to the repository.
 8. **Type of AI use:** Other - documentation, audit summarization, and Git traceability.
