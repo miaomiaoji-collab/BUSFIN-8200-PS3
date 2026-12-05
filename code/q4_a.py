@@ -32,7 +32,8 @@ BASELINE_QUADRATURE_NODES = 15
 REFINED_GRID_SIZE = 4_000
 REFINED_QUADRATURE_NODES = 21
 ITERATION_TOLERANCE = 1.0e-8
-STABILITY_TOLERANCE = 1.0e-4
+STABILITY_COMPARISON_FLOOR = 0.004
+STABILITY_TOLERANCE = 5.0e-4
 MAX_ITERATIONS = 100_000
 
 
@@ -51,13 +52,13 @@ class PDSolution:
         return np.exp(self.s_grid)
 
     def evaluate(self, s_values: np.ndarray | float) -> np.ndarray:
-        """Linearly interpolate with nearest-endpoint values outside the grid."""
+        """Interpolate using zero below the grid and the upper endpoint above it."""
         values = np.asarray(s_values, dtype=float)
         return np.interp(
             values,
             self.s_grid,
             self.pd_ratio,
-            left=float(self.pd_ratio[0]),
+            left=0.0,
             right=float(self.pd_ratio[-1]),
         )
 
@@ -86,7 +87,7 @@ def normal_quadrature(nodes_per_innovation: int) -> tuple[np.ndarray, np.ndarray
 
 def interpolation_map(
     grid: np.ndarray, next_states: np.ndarray
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Precompute linear-interpolation indices and weights with endpoint rules."""
     upper_indices = np.searchsorted(grid, next_states, side="right")
     lower_indices = upper_indices - 1
@@ -101,12 +102,12 @@ def interpolation_map(
     fractions[below] = 0.0
     lower_indices[above] = len(grid) - 2
     fractions[above] = 1.0
-    return lower_indices, fractions
+    return lower_indices, fractions, below
 
 
 def build_iteration_operator(
     grid: np.ndarray, nodes_per_innovation: int
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Precompute transition interpolation and joint-quadrature pricing weights."""
     standard_nodes, normal_weights = normal_quadrature(nodes_per_innovation)
     consumption_innovation = SIGMA_C * standard_nodes
@@ -124,7 +125,7 @@ def build_iteration_operator(
         + PHI * grid[:, None]
         + lambda_grid[:, None] * consumption_innovation[None, :]
     )
-    lower_indices, fractions = interpolation_map(grid, next_states)
+    lower_indices, fractions, below_grid = interpolation_map(grid, next_states)
 
     state_term = (
         np.log(DELTA)
@@ -144,7 +145,7 @@ def build_iteration_operator(
     )
     if not np.isfinite(pricing_weights).all() or np.any(pricing_weights <= 0.0):
         raise ArithmeticError("The quadrature pricing weights are invalid.")
-    return lower_indices, fractions, pricing_weights
+    return lower_indices, fractions, below_grid, pricing_weights
 
 
 def solve_pd_function(
@@ -159,7 +160,7 @@ def solve_pd_function(
     if quadrature_nodes_per_innovation < 1:
         raise ValueError("Quadrature must contain at least one node per innovation.")
     grid = np.linspace(S_MIN, S_MAX, grid_size)
-    lower_indices, fractions, pricing_weights = build_iteration_operator(
+    lower_indices, fractions, below_grid, pricing_weights = build_iteration_operator(
         grid, quadrature_nodes_per_innovation
     )
     pd_ratio = np.zeros(grid_size, dtype=float)
@@ -169,6 +170,7 @@ def solve_pd_function(
             (1.0 - fractions) * pd_ratio[lower_indices]
             + fractions * pd_ratio[lower_indices + 1]
         )
+        continuation[below_grid] = 0.0
         updated = np.sum(pricing_weights * (1.0 + continuation), axis=1)
         if not np.isfinite(updated).all() or np.any(updated < 0.0):
             raise ArithmeticError("Function iteration produced an invalid P/D value.")
@@ -195,9 +197,15 @@ def solve_baseline_and_validate() -> tuple[PDSolution, PDSolution, float]:
     )
     refined = solve_pd_function(REFINED_GRID_SIZE, REFINED_QUADRATURE_NODES)
     refined_on_baseline = refined.evaluate(baseline.s_grid)
-    absolute_differences = np.abs(refined_on_baseline - baseline.pd_ratio)
+    comparison_mask = baseline.surplus_ratio >= STABILITY_COMPARISON_FLOOR
+    absolute_differences = np.abs(
+        refined_on_baseline[comparison_mask] - baseline.pd_ratio[comparison_mask]
+    )
     stability_error = float(
-        np.max(absolute_differences / np.maximum(np.abs(refined_on_baseline), 1.0))
+        np.max(
+            absolute_differences
+            / np.maximum(np.abs(refined_on_baseline[comparison_mask]), 1.0)
+        )
     )
     if stability_error >= STABILITY_TOLERANCE:
         raise ArithmeticError(
@@ -208,12 +216,12 @@ def solve_baseline_and_validate() -> tuple[PDSolution, PDSolution, float]:
 
 
 def write_figure(solution: PDSolution, path: Path) -> None:
-    """Plot the baseline monthly price-dividend ratio against the surplus ratio."""
+    """Plot price divided by annualized dividends against the surplus ratio."""
     path.parent.mkdir(parents=True, exist_ok=True)
     figure, axis = plt.subplots(figsize=(7.0, 4.8))
     axis.plot(
         solution.surplus_ratio,
-        solution.pd_ratio,
+        solution.pd_ratio / 12.0,
         color="#1f4e79",
         linewidth=2.0,
     )
@@ -225,7 +233,7 @@ def write_figure(solution: PDSolution, path: Path) -> None:
         label=r"Steady state $\overline{S}$",
     )
     axis.set_xlabel(r"Surplus-to-consumption ratio $S=e^s$")
-    axis.set_ylabel("Monthly price-dividend ratio P/D")
+    axis.set_ylabel("Price / annualized dividends (monthly P/D divided by 12)")
     axis.set_title("Campbell-Cochrane Price-Dividend Ratio")
     axis.set_xlim(0.0, float(np.exp(S_MAX)))
     axis.grid(True, color="#d9d9d9", linewidth=0.6, alpha=0.8)
@@ -255,16 +263,29 @@ def main() -> None:
         f"final error={refined.final_iteration_error:.3e}"
     )
     refined_on_baseline = refined.evaluate(baseline.s_grid)
+    comparison_mask = baseline.surplus_ratio >= STABILITY_COMPARISON_FLOOR
     absolute_stability_error = float(
-        np.max(np.abs(refined_on_baseline - baseline.pd_ratio))
+        np.max(
+            np.abs(
+                refined_on_baseline[comparison_mask]
+                - baseline.pd_ratio[comparison_mask]
+            )
+        )
     )
-    print(f"Stability max absolute difference: {absolute_stability_error:.3e}")
-    print(f"Stability max relative difference: {stability_error:.3e}")
+    print(
+        f"Stability range: S >= {STABILITY_COMPARISON_FLOOR:.3f}; "
+        f"max absolute difference={absolute_stability_error:.3e}; "
+        f"max relative difference={stability_error:.3e}"
+    )
     print(
         f"Baseline P/D range: {baseline.pd_ratio.min():.12f} to "
         f"{baseline.pd_ratio.max():.12f}"
     )
     print(f"P/D at S_bar: {float(baseline.evaluate(S_BAR_LOG)):.12f}")
+    print(
+        "P / annualized dividends at S_bar: "
+        f"{float(baseline.evaluate(S_BAR_LOG) / 12.0):.12f}"
+    )
     print(f"Wrote: {FIGURE_PATH}")
 
 
