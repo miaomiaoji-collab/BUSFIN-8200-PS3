@@ -258,3 +258,24 @@ correct all grammar mistakes and subscript mistake
 ### Assistance provided
 
 Created three standalone LaTeX documents: `tex/question1.tex`, `tex/question2.tex`, and `tex/question3.tex`. Transcribed the handwritten answers, corrected grammar, standardized clear subscripts and timing notation against the assignment, and preserved the student's substantive reasoning. Did not add the absent Q1(e) or Q2(e) answers. Compiled the exact repository copies successfully with no LaTeX warnings: Question 1 renders to 4 pages, Question 2 to 4 pages, and Question 3 to 5 pages. Rendered and visually inspected every page for clipping, overlap, equation fit, legibility, and consistent formatting.
+
+## Interaction: 2026-12-04T22:14:32-05:00 — Homework 3 AI usage summary
+
+- **Problem-set item:** Homework 3 AI usage summary
+- **Purpose:** Create the final factual `AI_USAGE.md` summary for Problem Set 3 using the Homework 2 summary as a formatting model and the Problem Set 3 interaction log and Git history as evidence.
+- **Git commit before interaction:** `7eff0c26e8b6b43278bd5b86ab944327331df600`
+- **Assistance categories:** other — documentation, audit summarization, and Git traceability
+- **Files inspected:** `Problem Sets AI Policy.pdf`; `AI_INTERACTIONS.md`; Git commit history and relevant pre/post diffs; `../BUSFIN-8200-PS2/AI_USAGE.md`
+- **Files directly modified:** `AI_USAGE.md`; `AI_INTERACTIONS.md`
+- **Errors, omissions, or ambiguities identified:** `AI_USAGE.md` did not yet exist in the Problem Set 3 repository. The existing 10 interaction entries and their Git snapshots supplied the evidence required by the policy; no substantive ambiguity required a student decision.
+- **Substantive mathematical, economic, or empirical suggestions:** None. The summary reports repository evidence and does not evaluate policy compliance or infer unsupported student reasoning.
+- **Grouped minor requests within this invocation:** No
+
+### User's substantive prompt
+
+in ai usage .md for homework 2, there is a ai summary
+can you help also create one in this homework 3?
+
+### Assistance provided
+
+Created `AI_USAGE.md` following the Homework 2 structure and the course policy. Added a summary table counting 11 interactions, including the summary-creation interaction, and organized the detailed records by problem-set item and chronologically within each item. For every interaction, reported purpose, work before AI, AI assistance, direct modifications, substantive decisions, state after AI, observable subsequent work, and type of AI use. Derived the account from `AI_INTERACTIONS.md`, the Git history, and relevant pre/post diffs; used `not shown in the available record` or equivalent wording where authorship or intent was not established. No solution, specification, code, data, empirical result, or report file was changed.
