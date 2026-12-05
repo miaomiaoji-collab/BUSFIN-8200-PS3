@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\xr}{\mathrm{xr}}
+\newcommand{\vc}{\mathrm{vc}}
+
+\begin{document}
+\section*{Question 3}
+
+\subsection*{3(a)}
+
+The investor's problem is
+\[
+V(W_t)=\max_{\{C_t,\bm{\varpi}_t\}}
+\left\{
+\frac{C_t^{1-\gamma}}{1-\gamma}
++\delta\E_t[V(W_{t+1})]
+\right\}.
+\]
+The first-order condition with respect to consumption is
+\begin{equation}
+\frac{\partial V(W_t)}{\partial C_t}
+=C_t^{-\gamma}
++\delta\E_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}(-R_{w,t+1})
+\right]=0.
+\tag{1}
+\end{equation}
+The first-order condition with respect to the portfolio weights is
+\[
+\frac{\partial V(W_t)}{\partial\bm{\varpi}_t}
+=\delta\E_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}
+(W_t-C_t)\xr_{t+1}
+\right]=0,
+\]
+which implies
+\[
+\E_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}\xr_{t+1}
+\right]=0.
+\]
+By the envelope theorem,
+\[
+\frac{\partial V(W_t)}{\partial W_t}
+=\delta\E_t\!\left[
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right].
+\]
+Combining this result with (1),
+\[
+C_t^{-\gamma}=\frac{\partial V(W_t)}{\partial W_t},
+\qquad
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}=C_{t+1}^{-\gamma}.
+\]
+Substituting back into the consumption first-order condition gives
+\begin{equation}
+1=\E_t\!\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}R_{w,t+1}
+\right].
+\tag{3.2}
+\end{equation}
+Likewise, the portfolio first-order condition becomes
+\begin{equation}
+0=\E_t\!\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}\xr_{t+1}
+\right].
+\tag{3.3}
+\end{equation}
+Therefore, the stochastic discount factor is
+\begin{equation}
+M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}.
+\tag{3.4}
+\end{equation}
+
+Under a representative agent in an endowment economy, the investor's consumption demand equals aggregate consumption supply by market clearing, so $C_t$ equals the aggregate endowment. The wealth portfolio becomes the aggregate market portfolio. Consequently, Equations (3.2) and (3.3) become equilibrium asset-pricing conditions for the canonical CCAPM.
+
+\subsection*{3(b)}
+
+The log SDF is
+\[
+m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1},
+\qquad
+\Delta c_{t+1}=\log\left(\frac{C_{t+1}}{C_t}\right).
+\]
+The risk-free pricing equation gives
+\[
+1=R_{f,t}\E_t[M_{t+1}],
+\qquad
+R_{f,t}=\frac{1}{\E_t[M_{t+1}]}.
+\]
+Under conditional normality,
+\begin{align}
+r_{f,t}
+&=-\log\E_t[e^{\log(\delta)-\gamma\Delta c_{t+1}}]\notag\\
+&=-\log(\delta)+\gamma\E_t[\Delta c_{t+1}]
+-\frac{1}{2}\gamma^2\Var_t(\Delta c_{t+1}).
+\tag{3.6}
+\end{align}
+Thus, greater patience raises saving demand and lowers the risk-free rate. Higher expected consumption growth raises the desire to consume today and therefore raises the risk-free rate. Greater consumption-growth uncertainty raises precautionary saving demand and lowers the risk-free rate.
+
+For equity,
+\[
+1=\E_t[e^{m_{t+1}}R_{e,t+1}]
+=\E_t[e^{m_{t+1}+r_{e,t+1}}].
+\]
+Conditional normality implies
+\begin{equation}
+0=\E_t[m_{t+1}+r_{e,t+1}]
++\frac{1}{2}\Var_t(m_{t+1}+r_{e,t+1}).
+\tag{2}
+\end{equation}
+For the risk-free asset,
+\begin{equation}
+0=\E_t[m_{t+1}]+r_{f,t}
++\frac{1}{2}\Var_t(m_{t+1}).
+\tag{3}
+\end{equation}
+Subtracting (3) from (2) gives
+\begin{align}
+\E_t[\xr_{e,t+1}]
++\frac{1}{2}\Var_t(\xr_{e,t+1})
+&=-\Cov_t(m_{t+1},r_{e,t+1})\notag\\
+&=\gamma\Cov_t(\Delta c_{t+1},\xr_{e,t+1}).
+\tag{3.7}
+\end{align}
+Under normality,
+\begin{align*}
+\E_t[\xr_{e,t+1}]+\frac{1}{2}\Var_t(\xr_{e,t+1})
+&=\log\E_t[e^{\xr_{e,t+1}}]\\
+&=\log\E_t\!\left[\frac{R_{e,t+1}}{R_{f,t}}\right]
+=\log\E_t[R_{e,t+1}]-\log(R_{f,t}).
+\end{align*}
+
+The covariance $\Cov_t(\Delta c_{t+1},\xr_{e,t+1})$ captures consumption risk. If it is positive, the asset pays more when marginal utility is low and cannot help the investor smooth consumption. The investor therefore requires a higher expected return to hold it.
+
+Empirically, the covariance between consumption growth and equity excess returns is too small to generate the observed equity premium unless $\gamma$ is implausibly large. A very large $\gamma$ is also difficult to reconcile with the risk-free rate in Equation (3.6). This is the equity premium puzzle.
+
+For the excess volatility puzzle, because $\gamma$ is constant, time variation in the equity premium must arise from time variation in $\Cov_t(\Delta c_{t+1},\xr_{e,t+1})$, which is relatively limited. Much of the variation in price--dividend ratios is driven by variation in expected future returns. Therefore, the CCAPM's insufficient time variation in the equity premium implies insufficient equity-price volatility.
+
+\subsection*{3(c)}
+
+For $0<\ell<1$ and $\gamma>0$, we have $(1-\ell)^{-\gamma}>1$. With $\pi>0$,
+$DR_f>0$ and $DR_e>0$. Greater disaster risk raises precautionary saving demand and the demand for the risk-free asset, lowering the risk-free rate. Equity performs poorly in disaster states, when the SDF is high, so investors require greater compensation to hold equity. Incorporating rare disasters therefore helps generate a higher equity premium and a lower risk-free rate, allowing the model to use a less extreme value of risk aversion.
+
+\subsection*{3(d)}
+
+Define
+\[
+A_t=\E_t[V_{t+1}^{1-\gamma}],
+\qquad
+B_t=(1-\delta)C_t^{1-1/\psi}
++\delta A_t^{\frac{1-1/\psi}{1-\gamma}},
+\]
+so that
+\[
+V_t=B_t^{\frac{1}{1-1/\psi}}.
+\]
+The first-order condition with respect to consumption implies
+\begin{equation}
+(1-\delta)C_t^{-1/\psi}
+=\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\E_t\!\left[
+V_{t+1}^{-\gamma}
+\frac{\partial V(W_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right].
+\tag{4}
+\end{equation}
+By the envelope theorem,
+\[
+\frac{\partial V_t}{\partial W_t}
+=\frac{1}{1-1/\psi}B_t^{\frac{1}{1-1/\psi}-1}
+\frac{\partial B_t}{\partial W_t}.
+\]
+Using $B_t=V_t^{1-1/\psi}$ and comparing the resulting expression with (4),
+\[
+\frac{\partial V_t}{\partial W_t}
+=V_t^{1/\psi}(1-\delta)C_t^{-1/\psi}
+=(1-\delta)\left(\frac{V_t}{C_t}\right)^{1/\psi}.
+\]
+Substitution into (4) yields
+\begin{equation}
+1=\E_t[M_{t+1}R_{w,t+1}],
+\tag{3.13}
+\end{equation}
+where
+\[
+M_{t+1}
+=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+V_{t+1}^{-(\gamma-1/\psi)}
+\left(\E_t[V_{t+1}^{1-\gamma}]\right)^{\frac{\gamma-1/\psi}{1-\gamma}}.
+\]
+Taking logs,
+\begin{align*}
+m_{t+1}
+&=\log(\delta)-\frac{1}{\psi}\Delta c_{t+1}
+-(\gamma-1/\psi)v_{t+1}
++\frac{\gamma-1/\psi}{1-\gamma}
+\log\E_t[V_{t+1}^{1-\gamma}]\\
+&=a_t^{(v)}-\frac{1}{\psi}\Delta c_{t+1}
+-(\gamma-1/\psi)v_{t+1}.
+\end{align*}
+Define $\vc_{t+1}=v_{t+1}-c_{t+1}$. Since
+\[
+v_{t+1}=\vc_{t+1}+c_{t+1},
+\qquad
+c_{t+1}=\Delta c_{t+1}+c_t,
+\]
+we obtain
+\begin{equation}
+m_{t+1}
+=a_t^{(\vc)}-\gamma\Delta c_{t+1}
+-(\gamma-1/\psi)\vc_{t+1}.
+\tag{3.15}
+\end{equation}
+The portfolio first-order condition similarly yields
+\begin{equation}
+0=\E_t[e^{m_{t+1}}\xr_{t+1}].
+\tag{3.14}
+\end{equation}
+
+Substituting Equation (3.16) into Equation (3.15),
+\begin{align*}
+\widetilde{\vc}_{t+1}
+&=\E_t[\vc_{t+1}]+\widetilde{\vc}_{t+1},\\
+m_{t+1}
+&=a_t^{(\mathrm{LRR})}-\gamma\Delta c_{t+1}
+-(\gamma-1/\psi)N_{\Delta c,t+1}
++\frac{1}{2}(\gamma-1/\psi)(\gamma-1)N_{V,t+1}.
+\end{align*}
+Accordingly, the risk-premium relation is
+\begin{align*}
+\E_t[\xr_{e,t+1}]
++\frac{1}{2}\Var_t(\xr_{e,t+1})
+&=\gamma\Cov_t(\Delta c_{t+1},\xr_{e,t+1})\\
+&\quad +(\gamma-1/\psi)\Cov_t(N_{\Delta c,t+1},\xr_{e,t+1})\\
+&\quad -\frac{1}{2}(\gamma-1/\psi)(\gamma-1)
+\Cov_t(N_{V,t+1},\xr_{e,t+1}).
+\end{align*}
+When $\gamma>1/\psi$, long-run risk has a positive price. Under this specification, equity tends to perform poorly when expected future consumption growth declines or when uncertainty increases, so investors require compensation for bearing these risks.
+
+\subsection*{3(e)}
+
+With external habit, $\partial H_{t+1}/\partial C_t=0$. The first-order condition with respect to consumption is
+\begin{equation}
+(C_t-H_t)^{-\gamma}
+=\delta\E_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}
+R_{w,t+1}
+\right].
+\tag{5}
+\end{equation}
+The portfolio first-order condition is
+\[
+0=\E_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}
+\xr_{t+1}
+\right].
+\]
+By the envelope theorem,
+\[
+\frac{\partial V(W_t,H_t)}{\partial W_t}
+=\delta\E_t\!\left[
+\frac{\partial V(W_{t+1},H_{t+1})}{\partial W_{t+1}}R_{w,t+1}
+\right]
+=(C_t-H_t)^{-\gamma}.
+\]
+Substitution into (5) gives
+\[
+1=\delta\E_t\!\left[
+\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
+R_{w,t+1}
+\right].
+\]
+Define
+\[
+M_{t+1}
+=\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma},
+\qquad
+S_t=\frac{C_t-H_t}{C_t}.
+\]
+Then $C_t-H_t=S_tC_t$ and
+\begin{equation}
+M_{t+1}
+=\delta\left(\frac{S_{t+1}C_{t+1}}{S_tC_t}\right)^{-\gamma}.
+\tag{3.20}
+\end{equation}
+We therefore have
+\begin{align}
+1&=\E_t[M_{t+1}R_{w,t+1}],
+\tag{3.18}\\
+0&=\E_t[M_{t+1}\xr_{t+1}].
+\tag{3.19}
+\end{align}
+
+Taking logs,
+\[
+m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}-\gamma\Delta s_{t+1},
+\]
+where
+\[
+\Delta c_{t+1}=\log\left(\frac{C_{t+1}}{C_t}\right),
+\qquad
+\Delta s_{t+1}=\log\left(\frac{S_{t+1}}{S_t}\right)=s_{t+1}-s_t.
+\]
+Using
+\[
+s_{t+1}=(1-\phi)\bar{s}+\phi s_t
++\lambda(s_t)\widetilde{\Delta c}_{t+1}
+\]
+and
+\[
+\Delta c_{t+1}=g+\widetilde{\Delta c}_{t+1},
+\]
+we obtain
+\begin{align*}
+m_{t+1}
+&=\log(\delta)-\gamma(g+\widetilde{\Delta c}_{t+1})
+-\gamma(1-\phi)(\bar{s}-s_t)
+-\gamma\lambda(s_t)\widetilde{\Delta c}_{t+1}\\
+&=\underbrace{\log(\delta)-\gamma g
+-\gamma(1-\phi)(\bar{s}-s_t)}_{a_t^{(\mathrm{CC})}}
+-\underbrace{\gamma[1+\lambda(s_t)]}_{\gamma_t}
+\widetilde{\Delta c}_{t+1}.
+\end{align*}
+Thus,
+\begin{equation}
+m_{t+1}=a_t^{(\mathrm{CC})}
+-\gamma_t\widetilde{\Delta c}_{t+1}.
+\tag{3.22}
+\end{equation}
+
+The model therefore has a time-varying price of consumption risk, $\gamma_t$. During a recession, consumption approaches the habit level, lowering the surplus-to-consumption ratio and increasing $\lambda(s_t)$. Investors become more sensitive to consumption risk and require greater compensation. Hence, even if $\Cov_t(\Delta c_{t+1},\xr_{e,t+1})$ varies little over time, the habit model can generate substantial time variation in the equity premium through $\gamma_t$.
+
+\end{document}

@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\xR}{\mathrm{xR}}
+
+\begin{document}
+\section*{Question 1}
+
+\subsection*{1(a)}
+
+The investor solves
+\begin{align*}
+\max_{\bm{\varpi}_t}\quad
+&\E_t[R_{\gamma,t+1}]-\frac{\gamma_t}{2}\Var_t(R_{\gamma,t+1})\\
+=\quad
+&\E_t\!\left[R_{o,t+1}+\bm{\varpi}_t'\xR_{t+1}\right]
+-\frac{\gamma_t}{2}\Var_t\!\left(R_{o,t+1}+\bm{\varpi}_t'\xR_{t+1}\right)\\
+=\quad
+&\E_t[R_{o,t+1}]+\bm{\varpi}_t'\E_t[\xR_{t+1}]\\
+&\quad-\frac{\gamma_t}{2}\left[
+\Var_t(R_{o,t+1})+\bm{\varpi}_t'\Sigma_{\xR,t}\bm{\varpi}_t
++2\bm{\varpi}_t'\Cov_t(R_{o,t+1},\xR_{t+1})
+\right].
+\end{align*}
+The first-order condition with respect to $\bm{\varpi}_t$ is
+\[
+\E_t[\xR_{t+1}]
+-\frac{\gamma_t}{2}\left[
+2\Sigma_{\xR,t}\bm{\varpi}_t
++2\Cov_t(R_{o,t+1},\xR_{t+1})
+\right]=0.
+\]
+Therefore,
+\begin{equation}
+\bm{\varpi}_{\gamma,t}
+=\frac{1}{\gamma_t}\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+-\Sigma_{\xR,t}^{-1}\Cov_t(R_{o,t+1},\xR_{t+1}).
+\tag{1.2}
+\end{equation}
+If $R_{o,t+1}=R_{f,t}$, then
+\[
+\Cov_t(R_{o,t+1},\xR_{t+1})
+=\Cov_t(R_{f,t},\xR_{t+1})=0,
+\]
+so
+\begin{equation}
+\bm{\varpi}_{\gamma,t}
+=\frac{1}{\gamma_t}\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}].
+\tag{1.3}
+\end{equation}
+
+\subsection*{1(b)}
+
+Assume that the mean--variance investor is the representative investor. By market clearing,
+$\bm{\varpi}_{\gamma,t}=\bm{\varpi}_{m,t}$. Rewriting the first-order condition from part (a),
+\begin{equation}
+\E_t[\xR_{t+1}]
+=\gamma_t\left[
+\Sigma_{\xR,t}\bm{\varpi}_{m,t}
++\Cov_t(R_{o,t+1},\xR_{t+1})
+\right].
+\tag{1}
+\end{equation}
+Since
+\begin{align*}
+\Cov_t(R_{w,t+1},\xR_{t+1})
+&=\Cov_t(R_{o,t+1}+\bm{\varpi}_{m,t}'\xR_{t+1},\xR_{t+1})\\
+&=\Cov_t(R_{o,t+1},\xR_{t+1})
++\Sigma_{\xR,t}\bm{\varpi}_{m,t},
+\end{align*}
+substitution into (1) gives, for any asset $j$,
+\begin{equation}
+\E_t[\xR_{j,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},\xR_{j,t+1}).
+\tag{1.4}
+\end{equation}
+
+Now set $j=w$. Then
+\[
+\E_t[\xR_{w,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},\xR_{w,t+1}).
+\]
+Assume that the baseline asset is a zero-beta portfolio, so that
+$\Cov_t(R_{o,t+1},R_{w,t+1})=0$. It follows that
+\[
+\E_t[\xR_{w,t+1}]
+=\gamma_t\Cov_t(R_{w,t+1},R_{w,t+1}-R_{o,t+1})
+=\gamma_t\Var_t(R_{w,t+1}).
+\]
+Hence,
+\[
+\gamma_t=\frac{\E_t[\xR_{w,t+1}]}{\Var_t(R_{w,t+1})}.
+\]
+Substituting this expression back into Equation (1.4) yields
+\begin{equation}
+\E_t[\xR_{j,t+1}]
+=\underbrace{\frac{\Cov_t(R_{w,t+1},\xR_{j,t+1})}
+{\Var_t(R_{w,t+1})}}_{\beta_{j,t}}
+\E_t[\xR_{w,t+1}].
+\tag{1.5}
+\end{equation}
+
+\subsection*{1(c)}
+
+The maximum Sharpe ratio portfolio solves
+\[
+\bm{\varpi}_{\max,t}
+=\arg\max_{\bm{\varpi}_t}
+\frac{\bm{\varpi}_t'\E_t[\xR_{t+1}]}
+{\sqrt{\bm{\varpi}_t'\Sigma_{\xR,t}\bm{\varpi}_t}}.
+\]
+The first-order condition implies that the solution is proportional to
+$\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]$:
+\[
+\bm{\varpi}_{\max,t}=k\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}],
+\qquad k\neq 0.
+\]
+Imposing $\bm{1}'\bm{\varpi}_{\max,t}=1$ gives
+\[
+k\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]=1,
+\qquad
+k=\frac{1}{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\]
+and therefore
+\begin{equation}
+\bm{\varpi}_{\max,t}
+=\frac{\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}.
+\tag{1.7}
+\end{equation}
+The conditional mean and variance are
+\begin{align}
+\E_t[\xR_{\max,t+1}]
+&=\frac{\E_t[\xR_{t+1}]'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\tag{1.8a}\\
+\Var_t(\xR_{\max,t+1})
+&=\frac{\E_t[\xR_{t+1}]'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]}
+{\left(\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]\right)^2}.
+\tag{1.8b}
+\end{align}
+Comparing Equations (1.3) and (1.7), the risk aversion that makes the mean--variance investor hold the maximum Sharpe ratio portfolio satisfies
+\[
+\frac{1}{\gamma_{\max,t}}
+=\frac{1}{\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]},
+\]
+so
+\begin{equation}
+\gamma_{\max,t}
+=\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\frac{\E_t[\xR_{\max,t+1}]}
+{\Var_t(\xR_{\max,t+1})}.
+\tag{1.9}
+\end{equation}
+
+\subsection*{1(d)}
+
+Using Equations (1.10) and (1.11),
+\[
+\xR_{j,t+1}^{H}
+=\xR_{j,t+1}-\beta_{j,t}\xR_{m,t+1}
+=\alpha_{j,t}+\epsilon_{j,t+1}.
+\]
+Thus,
+\[
+\E_t[\xR_{j,t+1}^{H}]=\alpha_{j,t},
+\qquad
+\Var_t(\xR_{j,t+1}^{H})=\sigma_{\epsilon,j,t}^{2},
+\qquad
+\Cov_t(\xR_{m,t+1},\xR_{j,t+1}^{H})=0.
+\]
+The expected-return vector and covariance matrix are therefore
+\[
+\E_t[\xR_{t+1}]
+=\begin{pmatrix}
+\mu_{m,t}\\
+\alpha_{1,t}\\
+\alpha_{2,t}\\
+\vdots\\
+\alpha_{J,t}
+\end{pmatrix},
+\qquad
+\Sigma_{\xR,t}
+=\operatorname{diag}\!\left(
+\sigma_{m,t}^{2},
+\sigma_{\epsilon,1,t}^{2},\ldots,
+\sigma_{\epsilon,J,t}^{2}
+\right).
+\]
+Hence,
+\[
+\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\begin{pmatrix}
+\mu_{m,t}/\sigma_{m,t}^{2}\\
+\alpha_{1,t}/\sigma_{\epsilon,1,t}^{2}\\
+\vdots\\
+\alpha_{J,t}/\sigma_{\epsilon,J,t}^{2}
+\end{pmatrix},
+\]
+with normalization denominator
+\[
+\bm{1}'\Sigma_{\xR,t}^{-1}\E_t[\xR_{t+1}]
+=\frac{\mu_{m,t}}{\sigma_{m,t}^{2}}
++\sum_{k=1}^{J}\frac{\alpha_{k,t}}{\sigma_{\epsilon,k,t}^{2}}.
+\]
+Equation (1.7) therefore gives
+\begin{equation}
+\omega_{m,t}
+=\frac{\mu_{m,t}/\sigma_{m,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\sum_{k=1}^{J}\alpha_{k,t}/\sigma_{\epsilon,k,t}^{2}},
+\qquad
+\omega_{j,t}
+=\frac{\alpha_{j,t}/\sigma_{\epsilon,j,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\sum_{k=1}^{J}\alpha_{k,t}/\sigma_{\epsilon,k,t}^{2}}.
+\tag{1.13}
+\end{equation}
+Thus,
+\begin{equation}
+R_{\max,t+1}
+=\omega_{m,t}R_{m,t+1}
++\sum_{j=1}^{J}\omega_{j,t}R_{j,t+1}^{H}.
+\tag{1.12}
+\end{equation}
+
+Now form a single market-hedging portfolio $\xR_{t+1}^{H}$ with
+\[
+\E_t[\xR_{t+1}^{H}]=\alpha_{H,t},
+\qquad
+\Var_t(\xR_{t+1}^{H})=\sigma_{\epsilon,H,t}^{2},
+\qquad
+\Cov_t(\xR_{m,t+1},\xR_{t+1}^{H})=0.
+\]
+Applying Equation (1.13) to these two portfolios gives
+\[
+\pi_{H,t}
+=\frac{\alpha_{H,t}/\sigma_{\epsilon,H,t}^{2}}
+{\mu_{m,t}/\sigma_{m,t}^{2}
++\alpha_{H,t}/\sigma_{\epsilon,H,t}^{2}}.
+\]
+The maximum Sharpe ratio portfolio is
+\begin{equation}
+\xR_{\max,t+1}
+=(1-\pi_{H,t})\xR_{m,t+1}
++\pi_{H,t}\xR_{t+1}^{H}.
+\tag{1.15}
+\end{equation}
+Let
+\[
+A_t=\frac{\mu_{m,t}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}^{2}}.
+\]
+Then
+\begin{align*}
+\E_t[\xR_{\max,t+1}]
+&=\frac{1}{A_t}\left(
+\frac{\mu_{m,t}^{2}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}
+\right),\\
+\Var_t(\xR_{\max,t+1})
+&=\frac{1}{A_t^{2}}\left(
+\frac{\mu_{m,t}^{2}}{\sigma_{m,t}^{2}}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}
+\right).
+\end{align*}
+Because the two portfolios are uncorrelated,
+\[
+\SR_t(\xR_{\max,t+1})^{2}
+=\SR_t(\xR_{m,t+1})^{2}
++\frac{\alpha_{H,t}^{2}}{\sigma_{\epsilon,H,t}^{2}}.
+\]
+Since $\alpha_{H,t}>0$, rearranging gives
+\begin{equation}
+\frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}}
+=\sqrt{
+\SR_t(\xR_{\max,t+1})^{2}
+-\SR_t(\xR_{m,t+1})^{2}}.
+\tag{1.14}
+\end{equation}
+
+Thus, adding a market-hedging portfolio with nonzero alpha increases the maximum attainable Sharpe ratio. From SDF theory, a maximum Sharpe ratio portfolio that spans the available assets can be used to construct a linear SDF,
+\[
+M_{t+1}=a_t-b_t\xR_{\max,t+1}.
+\]
+Additional factors can improve the maximum attainable Sharpe ratio and the pricing ability of the SDF. Reduced-form factor models are therefore motivated by the search for additional traded factors that increase the attainable Sharpe ratio.
+
+\end{document}

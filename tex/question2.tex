@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\xr}{\mathrm{xr}}
+\newcommand{\vw}{\mathrm{vw}}
+
+\begin{document}
+\section*{Question 2}
+
+\subsection*{2(a)}
+
+Conjecture that
+\[
+\frac{\partial V_t}{\partial W_t}=\frac{V_t}{W_t}.
+\]
+The first-order condition with respect to consumption is
+\begin{align*}
+\frac{\partial\log(V_t)}{\partial C_t}
+&=(1-\delta)\frac{1}{C_t}
++\frac{\delta}{1-\gamma}
+\frac{1}{\E_t[V_{t+1}^{1-\gamma}]}
+\frac{\partial\E_t[V_{t+1}^{1-\gamma}]}{\partial C_t}\\
+&=(1-\delta)\frac{1}{C_t}
++\frac{\delta}{1-\gamma}
+\frac{1}{\E_t[V_{t+1}^{1-\gamma}]}
+(1-\gamma)\E_t\!\left[
+V_{t+1}^{-\gamma}\frac{\partial V_{t+1}}{\partial C_t}
+\right]=0.
+\end{align*}
+Using the conjecture,
+\begin{align*}
+\frac{\partial V_{t+1}}{\partial C_t}
+&=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+\frac{\partial W_{t+1}}{\partial C_t}\\
+&=\frac{V_{t+1}}{W_{t+1}}(-R_{w,t+1})
+=-\frac{V_{t+1}}{W_t-C_t}.
+\end{align*}
+Substitution into the first-order condition gives
+\[
+\frac{1-\delta}{C_t}-\frac{\delta}{W_t-C_t}=0,
+\]
+so
+\begin{equation}
+C_t=(1-\delta)W_t.
+\tag{2.2}
+\end{equation}
+
+The first-order condition with respect to the portfolio weights is
+\[
+\frac{\partial\log(V_t)}{\partial\bm{\varpi}_t}
+=\delta\frac{
+\E_t\!\left[V_{t+1}^{-\gamma}
+\frac{\partial V_{t+1}}{\partial\bm{\varpi}_t}\right]}
+{\E_t[V_{t+1}^{1-\gamma}]}=0.
+\]
+Moreover,
+\begin{align*}
+\frac{\partial V_{t+1}}{\partial\bm{\varpi}_t}
+&=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+\frac{\partial W_{t+1}}{\partial R_{w,t+1}}
+\frac{\partial R_{w,t+1}}{\partial\bm{\varpi}_t}\\
+&=\frac{V_{t+1}}{W_{t+1}}(W_t-C_t)\xr_{t+1}
+=\frac{V_{t+1}}{R_{w,t+1}}\xr_{t+1}.
+\end{align*}
+Therefore,
+\[
+\E_t\!\left[
+\frac{V_{t+1}^{1-\gamma}}{R_{w,t+1}}\xr_{t+1}
+\right]=0.
+\]
+Let
+\[
+M_{t+1}=A_t\frac{V_{t+1}^{1-\gamma}}{R_{w,t+1}}
+=e^{m_{t+1}},
+\qquad A_t>0.
+\]
+Then
+\begin{equation}
+\E_t[e^{m_{t+1}}\xr_{t+1}]=0.
+\tag{2.3}
+\end{equation}
+Taking logs,
+\[
+m_{t+1}=\log(A_t)-r_{w,t+1}-(\gamma-1)v_{t+1},
+\]
+where $v_{t+1}=\log(V_{t+1})$. Since
+\[
+\vw_{t+1}=\log\!\left(\frac{V_{t+1}}{W_{t+1}}\right)
+=v_{t+1}-w_{t+1},
+\]
+we have $v_{t+1}=\vw_{t+1}+w_{t+1}$ and
+\[
+w_{t+1}=r_{w,t+1}+\log(W_t-C_t).
+\]
+Thus,
+\begin{equation}
+m_{t+1}
+=a_t-\gamma r_{w,t+1}-(\gamma-1)\vw_{t+1},
+\tag{2.4}
+\end{equation}
+where
+\[
+a_t=\log(A_t)+(1-\gamma)\log(W_t-C_t).
+\]
+
+Equation (2.3) also implies, for asset $j$,
+\[
+\E_t\!\left[e^{m_{t+1}}(e^{r_{j,t+1}}-e^{r_{o,t+1}})\right]=0,
+\]
+so
+\[
+\E_t[e^{m_{t+1}+r_{j,t+1}}]
+=\E_t[e^{m_{t+1}+r_{o,t+1}}].
+\]
+Under conditional joint normality,
+\begin{equation}
+\E_t[m_{t+1}+r_{j,t+1}]
++\frac{1}{2}\Var_t(m_{t+1}+r_{j,t+1})
+=\E_t[m_{t+1}+r_{o,t+1}]
++\frac{1}{2}\Var_t(m_{t+1}+r_{o,t+1}).
+\tag{1}
+\end{equation}
+Using Equation (2.4) in (1) and defining
+$\xr_{j,t+1}=r_{j,t+1}-r_{o,t+1}$ gives
+\begin{equation}
+\E_t[\xr_{j,t+1}]
++\frac{1}{2}\left[
+\Var_t(r_{j,t+1})-\Var_t(r_{o,t+1})
+\right]
+=\gamma\Cov_t(r_{w,t+1},\xr_{j,t+1})
++(\gamma-1)\Cov_t(\vw_{t+1},\xr_{j,t+1}).
+\tag{2.5}
+\end{equation}
+
+\subsection*{2(b)}
+
+Using the log-return approximation in Equation (2.6),
+\begin{align*}
+\Cov_t(r_{w,t+1},\xr_{j,t+1})
+&\approx \Cov_t\!\left(
+r_{o,t+1}+\bm{\varpi}_{w,t}'\xr_{t+1}
++\frac{1}{2}\bm{\varpi}_{w,t}'\operatorname{diag}(\Sigma_{\xr,t})
+-\frac{1}{2}\bm{\varpi}_{w,t}'\Sigma_{\xr,t}\bm{\varpi}_{w,t},
+\xr_{j,t+1}
+\right)\\
+&=\Cov_t(r_{o,t+1},\xr_{j,t+1})
++\Cov_t(\bm{\varpi}_{w,t}'\xr_{t+1},\xr_{j,t+1}),
+\end{align*}
+because the remaining terms are known at time $t$. Stacking across assets,
+\[
+\Cov_t(r_{w,t+1},\xr_{t+1})
+\approx \Cov_t(r_{o,t+1},\xr_{t+1})
++\Sigma_{\xr,t}\bm{\varpi}_{w,t}.
+\]
+Also,
+\[
+\Var_t(r_{j,t+1})
+=\Var_t(r_{o,t+1})+\Var_t(\xr_{j,t+1})
++2\Cov_t(r_{o,t+1},\xr_{j,t+1}).
+\]
+Stacking and rearranging Equation (2.5),
+\begin{align*}
+\E_t[\xr_{t+1}]
++\frac{1}{2}\operatorname{diag}(\Sigma_{\xr,t})
++\Cov_t(r_{o,t+1},\xr_{t+1})
+&\approx \gamma\left[
+\Cov_t(r_{o,t+1},\xr_{t+1})
++\Sigma_{\xr,t}\bm{\varpi}_{w,t}
+\right]\\
+&\quad +(\gamma-1)\Cov_t(\vw_{t+1},\xr_{t+1}).
+\end{align*}
+Therefore,
+\begin{align}
+\bm{\varpi}_{w,t}
+&\approx \frac{1}{\gamma}\Sigma_{\xr,t}^{-1}
+\left[
+\E_t[\xr_{t+1}]
++\frac{1}{2}\operatorname{diag}(\Sigma_{\xr,t})
++(1-\gamma)\Cov_t(r_{o,t+1},\xr_{t+1})
+\right]\notag\\
+&\quad+\frac{1-\gamma}{\gamma}
+\Sigma_{\xr,t}^{-1}\Cov_t(\vw_{t+1},\xr_{t+1}).
+\tag{2.7}
+\end{align}
+
+The first term is the optimal portfolio allocation of a myopic investor. It depends only on the current conditional distribution of asset returns. The second term accounts for the covariance between asset returns and changes in the value of future investment opportunities, $\vw_{t+1}$. When $\gamma>1$, an asset with
+$\Cov_t(\vw_{t+1},\xr_{t+1})<0$ pays a higher return when future investment opportunities deteriorate. A long-horizon investor therefore increases the allocation to that asset as insurance against unfavorable future changes, producing a positive hedging demand.
+
+\subsection*{2(c)}
+
+Equation (2.5) is an individual optimality condition derived from a single investor's utility maximization problem. In that equation, $R_{w,t+1}$ is the return on the individual's optimal wealth portfolio.
+
+For Equation (2.8), we assume a representative agent and impose market clearing, $\bm{\varpi}_{w,t}=\bm{\varpi}_{m,t}$. Consequently, $R_{w,t+1}$ is the return on the aggregate market portfolio, and Equation (2.8) is an equilibrium asset-pricing equation: the ICAPM.
+
+\subsection*{2(d)}
+
+Using Equation (2.9),
+\[
+m_{t+1}=\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-\gamma r_{w,t+1}-(\gamma-1)\vw_{t+1}.
+\]
+The condition $\E_t[e^{m_{t+1}}R_{w,t+1}]=1$ implies
+\[
+\E_t[e^{m_{t+1}+r_{w,t+1}}]=1.
+\]
+Since
+\[
+m_{t+1}+r_{w,t+1}
+=\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-(\gamma-1)(r_{w,t+1}+\vw_{t+1}),
+\]
+conditional joint normality gives
+\begin{equation}
+\frac{\gamma-1}{\delta}(\vw_t-\delta_0)
+-(\gamma-1)\E_t[r_{w,t+1}+\vw_{t+1}]
++\frac{1}{2}(\gamma-1)^2
+\Var_t(r_{w,t+1}+\vw_{t+1})=0.
+\tag{2}
+\end{equation}
+Since
+\[
+v_{t+1}=\vw_{t+1}+r_{w,t+1}+\log(W_t-C_t),
+\]
+we have
+\[
+\Var_t(v_{t+1})=\Var_t(\vw_{t+1}+r_{w,t+1}).
+\]
+Substituting into (2), for $\gamma\neq1$,
+\begin{equation}
+\vw_t
+=\delta_0+\delta\E_t[r_{w,t+1}]
++\delta\E_t[\vw_{t+1}]
+-\frac{1}{2}\delta(\gamma-1)\Var_t(v_{t+1}).
+\tag{2.10}
+\end{equation}
+Iterating forward gives
+\[
+\vw_t
+=\frac{\delta_0}{1-\delta}
++\E_t\!\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]
+-\frac{\gamma-1}{2}
+\E_t\!\left[\sum_{h=1}^{\infty}\delta^h
+\Var_{t+h-1}(v_{t+h})\right],
+\]
+where the terminal term vanishes under the terminal condition. Define
+$\widetilde{\vw}_t=\vw_t-\E_{t-1}[\vw_t]$. Then
+\begin{align}
+\widetilde{\vw}_t
+&=(\E_t-\E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]
+-\frac{\gamma-1}{2}(\E_t-\E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h
+\Var_{t+h-1}(v_{t+h})\right]\notag\\
+&\equiv N_{E,t}-\frac{\gamma-1}{2}N_{V,t}.
+\tag{2.11}
+\end{align}
+Because constants known at time $t-1$ do not affect conditional covariances with time-$t$ returns,
+\[
+\Cov_t(\vw_t,\xr_{j,t})
+=\Cov_t(\widetilde{\vw}_t,\xr_{j,t}).
+\]
+Substituting Equation (2.11) into Equation (2.8) gives
+\begin{align*}
+\E_t[\xr_{j,t+1}]
++\frac{1}{2}\left[
+\Var_t(r_{j,t+1})-\Var_t(r_{o,t+1})
+\right]
+&=\gamma\Cov_t(r_{w,t+1},\xr_{j,t+1})\\
+&\quad+(\gamma-1)\Cov_t(N_{E,t+1},\xr_{j,t+1})\\
+&\quad-\frac{(\gamma-1)^2}{2}
+\Cov_t(N_{V,t+1},\xr_{j,t+1}).
+\end{align*}
+Thus, an asset's risk premium depends not only on its covariance with the next-period market return, but also on whether it hedges changes in future investment opportunities. These investment-opportunity risks can be decomposed into reinvestment risk and volatility risk.
+
+\end{document}
