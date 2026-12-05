@@ -130,3 +130,28 @@ Please help me check what cause this difference
 ### Assistance provided
 
 Compared the assignment's Q4(a) equations and monthly calibration with Equations (18)-(19), Table 1, and Figure 3 in the paper; audited every parameter conversion and the implemented pricing kernel, state transition, correlated-normal quadrature, interpolation, and iteration formulas; and reproduced the current solution. Ran controlled numerical comparisons that changed only the lower off-grid continuation rule. The existing endpoint rule produces an annualized steady-state P/D of approximately 41.73, while a zero limiting continuation value produces approximately 17.60 and matches the level and pointwise shape of Figure 3 closely. Decomposed the discrepancy into the annual-dividend display conversion and the dominant lower-boundary artifact. No Q4(a) specification, implementation, or result file was changed; the recommended correction remains subject to the user's explicit decision.
+
+## Interaction: 2026-12-04T19:17:46-05:00 — Q4(a)
+
+- **Problem-set item:** Q4(a)
+- **Purpose:** Add the user's approved lower-boundary, unit-display, reference-source, and numerical-stability decisions to the Q4(a) specification.
+- **Git commit before interaction:** `39087e07c54219be8afa97bda37579d100e3dbc7`
+- **Assistance categories:** formatting/translation; other — numerical-method and output specification
+- **Files inspected:** `Problem Sets AI Policy.pdf`; `spec/q4.md`; temporary diagnostic script `work/diagnose_q4a_boundary.py` outside the repository; `AI_INTERACTIONS.md`
+- **Files directly modified:** `spec/q4.md`; `AI_INTERACTIONS.md`
+- **Errors, omissions, or ambiguities identified:** The user had approved replacing the lower endpoint continuation rule with a zero limiting continuation value, retaining monthly P/D internally, and plotting P/D divided by 12 for comparison with Figure 3. The exact stability rule remained unspecified because relative errors near `S = 0` are dominated by the numerical cutoff. The assistant reported that the 2,000-point/15-node versus 4,000-point/21-node maximum relative difference is approximately `2.189e-04` over `S >= 0.004`, proposed a `5e-4` threshold on that comparison range, and the user explicitly accepted it. The user also clarified that the paper is only a reference; the assignment's equations and calibration remain authoritative.
+- **Substantive mathematical, economic, or empirical suggestions:** The assistant suggested evaluating the formal refinement criterion only over the Figure 3 comparison range `S >= 0.004` and requiring a maximum relative difference below `5e-4`. The user explicitly accepted this choice. The zero lower-boundary continuation rule, monthly internal solution, and annualized-dividend figure display had been suggested in the preceding diagnostic interaction and were explicitly accepted by the user in this interaction.
+- **Grouped minor requests within this invocation:** Yes — the user's initial approval and follow-up choice of the exact stability rule and paper-reference status were grouped within the same open Q4(a) specification interaction.
+
+### User's substantive prompt
+
+OK I agree Please do what you said add to specification
+
+Follow-up decision:
+
+ok agree
+remember the paper of ff is just for reference
+
+### Assistance provided
+
+Updated `spec/q4.md` to state that the assignment's equations and calibration are authoritative and Campbell and Cochrane (1999), including Figure 3, is only a visual reference. Replaced the below-grid endpoint continuation rule with `PD(s_next) = 0`; retained the upper endpoint rule and the instruction not to clip `s_next`; preserved the unscaled monthly P/D solution for Q4b and Q4c; specified division by 12 only when constructing the Q4a figure; and changed the refinement check to require a maximum relative difference below `5e-4` over `S >= 0.004`, while retaining the 2,000-point/15-node baseline and 4,000-point/21-node refinement. No implementation or result file was changed in this specification-only interaction.
